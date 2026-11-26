@@ -11,7 +11,7 @@
 > deploys from a committed `.sppkg` in minutes, looks premium, and is structured so the mock can
 > later be swapped for live Microsoft 365, SharePoint, Planner, Project, Fabric, financial, or
 > governance data with no UI changes.
-
+f
 ## Document precedence
 
 - `todo.md` controls this solution's product scope, final component names, UX contracts, phase order,
