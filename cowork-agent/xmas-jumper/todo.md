@@ -76,3 +76,4 @@ No live Graph, external image upload, ordering, fulfilment or manufacturing inte
 
 None for local implementation. Tenant validation requires the target tenant and authenticated access.
 - [x] Rename the agent to "Ugly Christmas Jumper" (plugin label "Ugly Xmas Jumper") with Jingles the knitting elf persona; folder, package and solution IDs unchanged.
+- [x] Densify the fair-isle and snowflake patterns to match `reference/christmas-jumper-example.png`: stacked yoke, hem and cuff bands, seeded stitch field and large flanking snowflakes, all tiling seamlessly around body and sleeves.

@@ -36,8 +36,6 @@ const each = (width: number, step: number, offset: number, draw: (x: number) => 
 };
 const diamond = (x: number, y: number, size: number): string =>
   `M${n(x)} ${n(y - size)}L${n(x + size)} ${n(y)}L${n(x)} ${n(y + size)}L${n(x - size)} ${n(y)}Z`;
-const cross = (x: number, y: number, size: number): string =>
-  `M${n(x - size)} ${n(y)}H${n(x + size)}M${n(x)} ${n(y - size)}V${n(y + size)}`;
 const zigzag = (width: number, y: number, height: number, step: number): string => {
   let d = `M0 ${n(y + height)}`;
   for (let x = 0; x < width; x += step) d += `L${n(x + step / 2)} ${n(y)}L${n(x + step)} ${n(y + height)}`;
@@ -305,38 +303,152 @@ function bauble(x: number, top: number, cy: number, r: number, colour: string, s
   ];
 }
 
+interface Flake { readonly x: number; readonly y: number; readonly r: number }
+
+const line = (width: number, y: number, colour: string, weight: number): Prim =>
+  ({ kind: 'path', d: `M0 ${n(y)}H${width}`, stroke: colour, width: weight });
+
+/** A row of single knitted stitches, the "peerie" dots between fair-isle bands. */
+const peerie = (width: number, y: number, step: number, size: number, colour: string, offset = step / 2): Prim =>
+  ({ kind: 'path', d: each(width, step, offset, x => diamond(x, y, size)), fill: colour });
+
+/** Staggered field of tiny stitched diamonds that leaves room around the large snowflakes. */
+function seedField(width: number, top: number, bottom: number, stepX: number, stepY: number, size: number, flakes: Flake[]): string {
+  let d = '';
+  let row = 0;
+  for (let y = top; y <= bottom; y += stepY, row++) {
+    d += each(width, stepX, row % 2 ? stepX / 2 : 0, x => {
+      const clear = flakes.every(flake => {
+        const dx = Math.min(Math.abs(x - flake.x), width - Math.abs(x - flake.x));
+        return Math.hypot(dx, y - flake.y) > flake.r + size * 3;
+      });
+      return clear && x < width - 0.01 ? diamond(x, y, size) : '';
+    });
+  }
+  return d;
+}
+
+/** Repeats a flake across the seam so it stays whole when the panel wraps around. */
+const flakePaths = (width: number, flakes: Flake[]): string => flakes.map(flake =>
+  snowflakePath(flake.x, flake.y, flake.r) + (flake.x - flake.r < 0 ? snowflakePath(flake.x + width, flake.y, flake.r) : '') +
+  (flake.x + flake.r > width ? snowflakePath(flake.x - width, flake.y, flake.r) : '')).join('');
+
+const treeRow = (width: number, y: number, step: number, size: number, trim: string, accent: string): Prim[] => [
+  { kind: 'path', d: each(width, step, step / 2, x => tree(x, y, size)), fill: trim },
+  { kind: 'path', d: each(width, step, step / 2, x => diamond(x, y + size * 0.15, size * 0.16)), fill: accent },
+  { kind: 'path', d: each(width, step, 0, x => diamond(x, y + size * 0.3, size * 0.2)), fill: accent }
+];
+
+// Body repeats divide BODY.width (2048) and sleeve repeats divide SLEEVE.width (768) so every band tiles seamlessly.
+const BODY_FLAKES: Flake[] = [
+  { x: BODY.front - 320, y: 610, r: 66 }, { x: BODY.front + 320, y: 610, r: 66 },
+  { x: BODY.front - 576, y: 800, r: 50 }, { x: BODY.front + 576, y: 800, r: 50 },
+  { x: BODY.front - 832, y: 560, r: 60 }, { x: BODY.front + 832, y: 560, r: 60 },
+  { x: 0, y: 780, r: 54 }
+];
+
+function bodyFairIsle(design: JumperDesign): Prim {
+  const { width: W } = BODY;
+  const trim = design.trimColour;
+  const accent = design.accentColour;
+  return {
+    kind: 'group', testId: 'fair-isle', children: [
+      // Yoke band under the collar.
+      line(W, 150, accent, 14), peerie(W, 168, 25.6, 5, trim), line(W, 186, trim, 10),
+      { kind: 'path', d: zigzag(W, 204, 22, 51.2) + zigzag(W, 302, 22, 51.2), stroke: trim, width: 8 },
+      { kind: 'path', d: each(W, 102.4, 0, x => diamond(x, 263, 30)), fill: trim },
+      { kind: 'path', d: each(W, 102.4, 0, x => diamond(x, 263, 13)), fill: accent },
+      { kind: 'path', d: each(W, 102.4, 51.2, x => diamond(x, 263, 9)), fill: accent },
+      line(W, 342, trim, 10), peerie(W, 360, 25.6, 5, accent), line(W, 378, accent, 14),
+      // Seeded field with big snowflakes framing the front artwork.
+      { kind: 'path', d: seedField(W, 420, 920, 51.2, 46, 6, BODY_FLAKES), fill: trim },
+      { kind: 'path', d: flakePaths(W, BODY_FLAKES), stroke: trim, width: 11 },
+      { kind: 'path', d: BODY_FLAKES.map(flake => diamond(flake.x, flake.y, flake.r * 0.14)).join(''), fill: accent },
+      // Hem band: teeth, stripes and a row of trees.
+      { kind: 'path', d: zigzag(W, 948, 18, 25.6), stroke: trim, width: 6 },
+      line(W, 984, accent, 14), peerie(W, 1002, 25.6, 5, trim),
+      ...treeRow(W, 1058, 102.4, 40, trim, accent),
+      line(W, 1112, accent, 14),
+      { kind: 'path', d: zigzag(W, 1128, 18, 25.6), stroke: trim, width: 6 },
+      line(W, 1158, trim, 8)
+    ]
+  };
+}
+
+function bodySnowflakes(design: JumperDesign): Prim {
+  const { width: W } = BODY;
+  const rows = [170, 330, 490, 650, 810, 970, 1110];
+  const flakes: Flake[] = [];
+  rows.forEach((y, index) => {
+    for (let x = index % 2 ? 102.4 : 0; x < W; x += 204.8) flakes.push({ x, y, r: index % 2 ? 36 : 48 });
+  });
+  return {
+    kind: 'group', testId: 'snowflakes', children: [
+      { kind: 'path', d: seedField(W, 130, 1140, 51.2, 40, 5, flakes), fill: design.trimColour, opacity: 0.85 },
+      { kind: 'path', d: flakePaths(W, flakes), stroke: design.trimColour, width: 8 },
+      { kind: 'path', d: flakes.map(flake => diamond(flake.x, flake.y, flake.r * 0.18)).join(''), fill: design.accentColour }
+    ]
+  };
+}
+
+const SLEEVE_FLAKES: Flake[] = [0, 192, 384, 576].map((x, index) => ({ x, y: index % 2 ? 400 : 330, r: 48 }));
+
+function sleeveFairIsle(design: JumperDesign): Prim {
+  const { width: W } = SLEEVE;
+  const trim = design.trimColour;
+  const accent = design.accentColour;
+  return {
+    kind: 'group', testId: 'sleeve-fair-isle', children: [
+      // Upper-arm band.
+      line(W, 118, trim, 8), peerie(W, 133, 24, 4.5, accent), line(W, 148, accent, 12),
+      { kind: 'path', d: each(W, 96, 0, x => diamond(x, 182, 22)), fill: trim },
+      { kind: 'path', d: each(W, 96, 0, x => diamond(x, 182, 9)), fill: accent },
+      { kind: 'path', d: each(W, 96, 48, x => diamond(x, 182, 7)), fill: trim },
+      line(W, 216, accent, 12), peerie(W, 231, 24, 4.5, trim), line(W, 246, trim, 8),
+      // Snowflakes and seeded stitches down the arm.
+      { kind: 'path', d: seedField(W, 280, 452, 48, 40, 5, SLEEVE_FLAKES), fill: trim },
+      { kind: 'path', d: flakePaths(W, SLEEVE_FLAKES), stroke: trim, width: 9 },
+      { kind: 'path', d: SLEEVE_FLAKES.map(flake => diamond(flake.x, flake.y, 7)).join(''), fill: accent },
+      // Cuff bands: stripes, trees and a row of stitched flowers.
+      line(W, 476, trim, 8), peerie(W, 490, 24, 4.5, accent), line(W, 504, accent, 12),
+      ...treeRow(W, 552, 96, 30, trim, accent),
+      line(W, 598, accent, 12),
+      { kind: 'path', d: each(W, 48, 24, x => diamond(x, 632, 15)), fill: trim },
+      { kind: 'path', d: each(W, 48, 24, x => diamond(x, 632, 5.5)), fill: accent },
+      line(W, 664, trim, 8),
+      { kind: 'path', d: zigzag(W, 672, 12, 24), stroke: trim, width: 5 }
+    ]
+  };
+}
+
+function sleeveSnowflakes(design: JumperDesign): Prim {
+  const { width: W } = SLEEVE;
+  const flakes: Flake[] = [];
+  [130, 270, 410, 550].forEach((y, index) => {
+    for (let x = index % 2 ? 64 : 0; x < W; x += 128) flakes.push({ x, y, r: index % 2 ? 26 : 32 });
+  });
+  return {
+    kind: 'group', testId: 'sleeve-snowflakes', children: [
+      { kind: 'path', d: seedField(W, 100, 660, 48, 36, 4.5, flakes), fill: design.trimColour, opacity: 0.85 },
+      { kind: 'path', d: flakePaths(W, flakes), stroke: design.trimColour, width: 6 },
+      { kind: 'path', d: flakes.map(flake => diamond(flake.x, flake.y, flake.r * 0.18)).join(''), fill: design.accentColour }
+    ]
+  };
+}
+
 export function buildBody(design: JumperDesign): Prim[] {
   const { width: W, height: H, front: FX } = BODY;
   const trim = design.trimColour;
   const accent = design.accentColour;
   const prims: Prim[] = [{ kind: 'rect', x: 0, y: 0, w: W, h: H, fill: design.colour, testId: 'fabric' }];
-  if (design.pattern === 'fair-isle') {
-    prims.push({
-      kind: 'group', testId: 'fair-isle', children: [
-        { kind: 'path', d: `M0 196H${W}M0 334H${W}M0 1000H${W}M0 1148H${W}`, stroke: trim, width: 12 },
-        { kind: 'path', d: zigzag(W, 212, 26, 32) + zigzag(W, 296, 26, 32), stroke: accent, width: 7 },
-        { kind: 'path', d: each(W, 128, 0, x => diamond(x, 265, 30)) + each(W, 128, 64, x => diamond(x, 265, 9)), fill: trim },
-        { kind: 'path', d: each(W, 128, 0, x => diamond(x, 265, 11)), fill: accent },
-        { kind: 'path', d: each(W, 128, 64, x => tree(x, 1074, 40)), fill: accent },
-        { kind: 'path', d: each(W, 128, 0, x => cross(x, 1074, 16)) + each(W, 32, 16, x => `M${n(x)} 1020h1M${n(x)} 1128h1`), stroke: trim, width: 9 },
-        { kind: 'path', d: each(W, 128, 0, x => cross(x, 480, 7) + cross(x + 64, 600, 7) + cross(x, 720, 7) + cross(x + 64, 840, 7) + cross(x, 950, 7)), stroke: trim, width: 5, opacity: 0.5 }
-      ]
-    });
-  } else if (design.pattern === 'snowflakes') {
-    const rows = [{ y: 250, offset: 0, r: 48 }, { y: 470, offset: 128, r: 34 }, { y: 690, offset: 0, r: 40 }, { y: 900, offset: 128, r: 34 }, { y: 1080, offset: 0, r: 48 }];
-    prims.push({
-      kind: 'group', testId: 'snowflakes', children: [
-        { kind: 'path', d: rows.map(row => each(W, 256, row.offset, x => snowflakePath(x, row.y, row.r))).join(''), stroke: trim, width: 7 },
-        { kind: 'path', d: rows.map(row => each(W, 256, row.offset + 128, x => diamond(x, row.y, 9))).join(''), fill: accent }
-      ]
-    });
-  }
+  if (design.pattern === 'fair-isle') prims.push(bodyFairIsle(design));
+  else if (design.pattern === 'snowflakes') prims.push(bodySnowflakes(design));
   prims.push(...ribs(0, W, 1170, H - 1170, trim, 'trim'));
   if (design.baubles) {
     prims.push({
       kind: 'group', testId: 'baubles', children: [
-        ...bauble(FX - 400, design.pattern === 'fair-isle' ? 340 : 250, 470, 44, trim, accent),
-        ...bauble(FX + 400, design.pattern === 'fair-isle' ? 340 : 250, 430, 38, accent, trim)
+        ...bauble(FX - 400, design.pattern === 'fair-isle' ? 384 : 250, 470, 44, trim, accent),
+        ...bauble(FX + 400, design.pattern === 'fair-isle' ? 384 : 250, 430, 38, accent, trim)
       ]
     });
   }
@@ -358,25 +470,9 @@ export function buildBody(design: JumperDesign): Prim[] {
 export function buildSleeve(design: JumperDesign, side: 'left' | 'right'): Prim[] {
   const { width: W, height: H, front: SX } = SLEEVE;
   const trim = design.trimColour;
-  const accent = design.accentColour;
   const prims: Prim[] = [{ kind: 'rect', x: 0, y: 0, w: W, h: H, fill: design.colour }];
-  if (design.pattern === 'fair-isle') {
-    prims.push({
-      kind: 'group', children: [
-        { kind: 'path', d: `M0 150H${W}M0 250H${W}M0 520H${W}M0 652H${W}`, stroke: trim, width: 10 },
-        { kind: 'path', d: each(W, 128, 0, x => diamond(x, 200, 26)) + each(W, 128, 64, x => diamond(x, 200, 8)), fill: trim },
-        { kind: 'path', d: each(W, 128, 0, x => diamond(x, 200, 9)), fill: accent },
-        { kind: 'path', d: zigzag(W, 536, 24, 32), stroke: accent, width: 7 },
-        { kind: 'path', d: each(W, 96, 48, x => tree(x, 610, 26)), fill: accent },
-        { kind: 'path', d: each(W, 96, 0, x => cross(x, 610, 12)), stroke: trim, width: 7 },
-        { kind: 'path', d: each(W, 96, 0, x => cross(x, 330, 7) + cross(x + 48, 430, 7)), stroke: trim, width: 5, opacity: 0.5 }
-      ]
-    });
-  } else if (design.pattern === 'snowflakes') {
-    const rows = [{ y: 170, offset: 0, r: 32 }, { y: 380, offset: 96, r: 26 }, { y: 590, offset: 0, r: 30 }];
-    prims.push({ kind: 'path', d: rows.map(row => each(W, 192, row.offset, x => snowflakePath(x, row.y, row.r))).join(''), stroke: trim, width: 6 });
-    prims.push({ kind: 'path', d: rows.map(row => each(W, 192, row.offset + 96, x => diamond(x, row.y, 7))).join(''), fill: accent });
-  }
+  if (design.pattern === 'fair-isle') prims.push(sleeveFairIsle(design));
+  else if (design.pattern === 'snowflakes') prims.push(sleeveSnowflakes(design));
   prims.push(...ribs(0, W, 690, H - 690, trim, `${side}-cuff`));
   if (design.text && design.textPlacement === `${side}-sleeve`) {
     const sleeveDesign = design.textWrap === 'arch' ? { ...design, textWrap: 'single' as const } : design;
