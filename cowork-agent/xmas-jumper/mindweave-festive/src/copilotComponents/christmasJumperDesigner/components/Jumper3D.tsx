@@ -512,6 +512,20 @@ export const Jumper3D = React.forwardRef<Jumper3DHandle, Jumper3DProps>(function
       aria-describedby={descriptionId}
       onKeyDown={onKeyDown}
       data-testid="jumper-3d"
+      data-colour={props.design.colour}
+      data-trim={props.design.trimColour}
+      data-accent={props.design.accentColour}
+      data-text={props.design.text}
+      data-text-colour={props.design.textColour}
+      data-text-size={props.design.textSize}
+      data-text-placement={props.design.textPlacement}
+      data-text-wrap={props.design.textWrap}
+      data-motif={props.design.motif}
+      data-motif-placement={props.design.motifPlacement}
+      data-image-size={props.design.imageSize}
+      data-pattern={props.design.pattern}
+      data-arm-angle={props.design.armAngle}
+      data-baubles={String(props.design.baubles)}
       style={{ position: 'relative', width: '100%', aspectRatio: '1 / 1', outlineOffset: '4px', borderRadius: '12px' }}
     >
       <span id={descriptionId} style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>

@@ -10,7 +10,7 @@ Status: `- [ ]` open; `- [x]` verified; **IN PROGRESS** active; **BLOCKED** exte
 
 Approve scope → generate final identity through Yeoman → pin dependencies → typed draft model → inline/full-screen visual slice → bridge and exports → focused tests and visual evidence → production packaging.
 
-Component: `ChristmasJumperDesigner`. Plugin display name: `Mindweave festive`. Topology: isolated design studio. Generated GUIDs belong to this component and will not be copied or reassigned.
+Component: `ChristmasJumperDesigner`. Agent name: `Ugly Christmas Jumper`; plugin display name: `Ugly Xmas Jumper` (20-character limit). Persona: Jingles the knitting elf. Topology: isolated design studio. Generated GUIDs belong to this component and will not be copied or reassigned.
 
 ## Phase 0 - Brief and identity
 
@@ -38,7 +38,7 @@ Component: `ChristmasJumperDesigner`. Plugin display name: `Mindweave festive`. 
 
 ## Phase 4 - Validation and packaging
 
-- [x] Run focused model, UI and host-lifecycle checks: 15 unit and 12 browser tests (`evidence/shipping.log`, `evidence/browser-results.json`).
+- [x] Run focused model, UI and host-lifecycle checks: 15 unit and 11 browser tests (`evidence/shipping.log`, `evidence/browser-results.json`).
 - [x] Save and inspect light/dark, narrow/wide and full-screen visual evidence (`evidence/designer-*.png`, four clipped gallery screenshots in `assets/`, including 3D).
 - [x] Run clean Heft tests/build with zero lint warnings and package the production solution.
 - [x] Audit source/tool metadata, the actual packaged XML schema and generated plugin/package (`evidence/package-audit.json`).
@@ -48,11 +48,16 @@ Component: `ChristmasJumperDesigner`. Plugin display name: `Mindweave festive`. 
 ## Phase 5 - 3D mode and richer artwork
 
 - [x] Pin `three@0.187.0` (MIT) and `@types/three`; keep the production bundle under 1 MiB.
-- [x] Shared wrap-around panel artwork (`services/JumperArtwork.ts`) rendered to SVG (2D) and canvas textures (3D).
+- [x] Shared wrap-around panel artwork (`services/JumperArtwork.ts`) painted as canvas textures in 3D.
 - [x] Text placement (chest, centre, hem, back, sleeves) and wrapping (single, wrap, arch, around); sleeve patterns and lettering follow the arm angle.
 - [x] Arcade chomper, snowflake and Microsoft 365 Copilot logo artwork; logo inlined by a generated media catalog with `--check`.
 - [x] 3D drag/keyboard/button rotation, spin, PNG export and a WebGL-unavailable fallback, covered by browser tests.
 - [x] 3D sleeves are swept tubes that curve out of the armholes into the torso; turn (turntable) and tilt grab handles work by mouse and keyboard, with grab cursors, covered by a browser test.
+
+## Phase 6 - Christmas theme and 3D only
+
+- [x] Replace the Mindweave palette with a Christmas theme (night-sky header, string lights, falling snow, holly/evergreen/gold accents, candy-cane stripe), honouring reduced motion.
+- [x] Remove the 2D flat lay, the `view` input and SVG export; 3D is standard, back placements turn the jumper, and no-WebGL hosts get an explanation with editing still available.
 
 ## Deferred - Dynamic data / API integration
 
@@ -70,3 +75,4 @@ No live Graph, external image upload, ordering, fulfilment or manufacturing inte
 ## Open decisions
 
 None for local implementation. Tenant validation requires the target tenant and authenticated access.
+- [x] Rename the agent to "Ugly Christmas Jumper" (plugin label "Ugly Xmas Jumper") with Jingles the knitting elf persona; folder, package and solution IDs unchanged.

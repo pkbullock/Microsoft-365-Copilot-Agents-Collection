@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.8/schema.json",
   "version": "v1.8",
-  "name": "Mindweave festive",
-  "description": "Design a Christmas jumper in 2D or 3D with colours, wording, patterns and artwork.",
+  "name": "Ugly Christmas Jumper",
+  "description": "Design a Christmas jumper in 3D with colours, wording, patterns and artwork.",
   "instructions": "$[file('instruction.txt')]",
   "conversation_starters": [
     {

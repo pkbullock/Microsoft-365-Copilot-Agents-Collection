@@ -14,12 +14,12 @@
     "outline": "outline.png"
   },
   "name": {
-    "short": "Mindweave festive",
-    "full": "Mindweave Christmas jumper designer"
+    "short": "Ugly Christmas Jumper",
+    "full": "Ugly Christmas Jumper designer"
   },
   "description": {
     "short": "Design your festive jumper with colours, lettering and personal artwork.",
-    "full": "Design a Christmas jumper in 2D or 3D with colours, wording, patterns and artwork."
+    "full": "Design a Christmas jumper in 3D with colours, wording, patterns and artwork."
   },
   "accentColor": "#FFFFFF",
   "copilotAgents": {

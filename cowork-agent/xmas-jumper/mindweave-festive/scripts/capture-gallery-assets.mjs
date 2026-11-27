@@ -10,12 +10,12 @@ try {
     { width: 640, theme: 'light', mode: 'inline', file: 'designer-inline.png' },
     { width: 1280, theme: 'light', mode: 'fullscreen', file: 'designer-fullscreen.png' },
     { width: 360, theme: 'dark', mode: 'inline', file: 'designer-dark-mobile.png' },
-    { width: 1280, theme: 'light', mode: 'fullscreen', file: 'designer-3d.png', query: '&view=3d&motif=copilot&text=Merry%20Christmas%20from%20Mindweave&textWrap=wrap' }
+    { width: 1280, theme: 'light', mode: 'fullscreen', file: 'designer-3d.png', query: '&motif=copilot&text=Merry%20Christmas%20everyone&textWrap=wrap' }
   ]) {
     const page = await browser.newPage({ viewport: { width: view.width, height: 1000 }, reducedMotion: 'reduce' });
     await page.goto(`${pathToFileURL(path.resolve('preview/index.html')).href}?scoutTheme=${view.theme}&mode=${view.mode}${view.query || ''}`);
     await page.waitForFunction(() => document.getElementById('context')?.textContent?.includes('Christmas jumper designer'));
-    if (view.query?.includes('view=3d')) await page.waitForFunction(() => Number(document.querySelector('[data-testid="jumper-3d"]')?.getAttribute('data-frames')) > 0);
+    await page.waitForFunction(() => Number(document.querySelector('[data-testid="jumper-3d"]')?.getAttribute('data-frames')) > 0);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw new Error('Gallery overflow');
     await page.getByRole('main').screenshot({ path: `assets/${view.file}`, animations: 'disabled' });

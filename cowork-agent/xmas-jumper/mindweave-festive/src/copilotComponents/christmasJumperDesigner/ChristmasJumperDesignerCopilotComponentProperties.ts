@@ -21,8 +21,7 @@ const propertiesSchema = z.object({
   motif: z.enum(['none', 'reindeer', 'chomper', 'snowflake', 'copilot']).optional()
     .describe('Built-in artwork: none, reindeer, chomper (arcade Pac-Man style), snowflake, or copilot (Microsoft 365 Copilot logo).'),
   baubles: z.boolean().optional().describe('Show hanging Christmas baubles on the front of the jumper.'),
-  pattern: z.enum(['fair-isle', 'snowflakes', 'plain']).optional().describe('Knitted pattern on the body and sleeves: fair-isle, snowflakes or plain.'),
-  view: z.enum(['2d', '3d']).optional().describe('Open the designer in the 2d flat-lay view or the rotatable 3d view.')
+  pattern: z.enum(['fair-isle', 'snowflakes', 'plain']).optional().describe('Knitted pattern on the body and sleeves: fair-isle, snowflakes or plain.')
 });
 
 export type IChristmasJumperDesignerCopilotComponentProperties = z.infer<typeof propertiesSchema>;

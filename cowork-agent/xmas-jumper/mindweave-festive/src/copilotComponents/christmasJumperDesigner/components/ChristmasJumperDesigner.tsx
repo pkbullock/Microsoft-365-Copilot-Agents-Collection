@@ -1,6 +1,6 @@
 import * as React from 'react';
 import {
-  FluentProvider, IdPrefixProvider, Button, Field, Input, Select, Slider, Switch, Tab, TabList, ToggleButton, makeStyles, tokens
+  FluentProvider, IdPrefixProvider, Button, Field, Input, Select, Slider, Switch, ToggleButton, makeStyles, mergeClasses, tokens
 } from '@fluentui/react-components';
 import {
   ArrowExpand24Regular, ArrowDownload24Regular, ArrowReset24Regular, Chat24Regular, ImageAdd24Regular, Checkmark16Regular,
@@ -14,9 +14,8 @@ import {
 } from '../services/DesignService';
 import { buildPanels, motifThumbnail } from '../services/JumperArtwork';
 import { readFrontImage } from '../services/LocalImage';
-import { designerTheme } from './theme';
+import { christmasPalette, designerTheme } from './theme';
 import { ArtworkSvg } from './ArtworkSvg';
-import { JumperPreview2D } from './JumperPreview2D';
 import { Jumper3D, type Jumper3DHandle } from './Jumper3D';
 
 const patternLabels: Record<JumperDesign['pattern'], string> = { 'fair-isle': 'Fair isle', snowflakes: 'Snowflakes', plain: 'Plain knit' };
@@ -30,9 +29,9 @@ const useStyles = makeStyles({
     containerType: 'inline-size'
   },
   header: {
-    backgroundImage: `linear-gradient(115deg, ${tokens.colorBrandBackground2}, ${tokens.colorBrandBackground2Hover})`,
+    backgroundImage: `linear-gradient(165deg, ${tokens.colorBrandBackground2} 0%, #13294A 55%, ${tokens.colorBrandBackground2Hover} 100%)`,
     color: tokens.colorBrandForegroundInverted,
-    padding: '24px 32px',
+    padding: '56px 32px 64px',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -40,36 +39,62 @@ const useStyles = makeStyles({
     gap: '16px',
     position: 'relative',
     overflow: 'hidden',
-    '@media (max-width: 480px)': { padding: '20px' }
+    isolation: 'isolate',
+    '@media (max-width: 480px)': { padding: '48px 20px 56px' }
   },
-  brand: { fontSize: '14px', fontWeight: 600, letterSpacing: '0.5px', marginBottom: '8px', display: 'block' },
+  headerText: { position: 'relative', zIndex: 2, maxWidth: '640px' },
+  eyebrow: {
+    fontSize: '13px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8px', display: 'block',
+    color: christmasPalette.goldLight
+  },
   title: {
     fontFamily: '"Aptos Display", Aptos, "Segoe UI", sans-serif',
-    fontSize: '36px', fontWeight: 700, lineHeight: '1.15', margin: '0 0 8px',
+    fontSize: '38px', fontWeight: 800, lineHeight: '1.12', margin: '0 0 10px',
+    textShadow: '0 2px 18px rgba(0, 0, 0, 0.35)',
     '@media (max-width: 480px)': { fontSize: '28px' }
   },
-  subtitle: { margin: 0, fontSize: '14px', lineHeight: '1.5' },
-  spark: {
+  subtitle: { margin: 0, fontSize: '15px', lineHeight: '1.55', color: '#DCE8F2' },
+  badge: {
+    position: 'relative', zIndex: 2,
     backgroundColor: tokens.colorPalettePeachBackground2,
     color: tokens.colorPalettePeachForeground2,
-    padding: '4px 10px', borderRadius: '10px', fontSize: '12px', fontWeight: 600
+    padding: '8px 16px', borderRadius: '999px', fontSize: '14px', fontWeight: 800, letterSpacing: '0.5px',
+    boxShadow: `0 0 0 3px ${christmasPalette.goldLight}55, 0 6px 22px ${christmasPalette.gold}66`,
+    transform: 'rotate(-4deg)'
   },
-  thread: {
-    position: 'absolute', bottom: 0, right: 0, width: '40%', height: '44px',
-    opacity: 0.18, color: tokens.colorBrandForegroundInverted, pointerEvents: 'none'
+  lights: { position: 'absolute', top: 0, left: 0, width: '100%', height: '46px', zIndex: 1, pointerEvents: 'none' },
+  bulb: {
+    animationName: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.35 } },
+    animationDuration: '2.4s', animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' }
   },
+  snow: { position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'none' },
+  flake: {
+    fill: christmasPalette.snow, filter: 'drop-shadow(0 0 2px rgba(255, 255, 255, 0.6))',
+    animationName: { from: { transform: 'translate(0, -300px)' }, to: { transform: 'translate(24px, 300px)' } },
+    animationIterationCount: 'infinite', animationTimingFunction: 'linear',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' }
+  },
+  hills: { position: 'absolute', left: 0, bottom: '-1px', width: '100%', height: '48px', zIndex: 1, pointerEvents: 'none' },
   layout: {
     display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(300px, 1fr)',
     gap: '24px', padding: '28px', maxWidth: '1240px', margin: '0 auto',
     '@container (max-width: 760px)': { gridTemplateColumns: 'minmax(0, 1fr)', padding: '16px', gap: '16px' }
   },
   previewPanel: {
-    backgroundColor: tokens.colorNeutralBackground1, borderRadius: '16px',
+    backgroundColor: tokens.colorNeutralBackground1, borderRadius: '16px', position: 'relative', overflow: 'hidden',
     border: `1px solid ${tokens.colorNeutralStroke2}`, padding: '24px',
     display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: 0,
     boxShadow: tokens.shadow2, alignSelf: 'start'
   },
-  preview: { width: '100%', maxWidth: '540px', lineHeight: 0, minWidth: 0 },
+  preview: {
+    width: '100%', maxWidth: '540px', lineHeight: 0, minWidth: 0, borderRadius: '14px', margin: '8px 0 4px',
+    backgroundImage: `radial-gradient(circle at 50% 42%, ${tokens.colorNeutralBackground1} 0%, ${tokens.colorNeutralBackground2} 72%)`
+  },
+  unavailable: {
+    width: '100%', aspectRatio: '1 / 1', display: 'grid', placeItems: 'center', textAlign: 'center', padding: '24px', boxSizing: 'border-box',
+    lineHeight: '1.6', fontSize: '14px', color: tokens.colorNeutralForeground2
+  },
   previewHeading: { display: 'flex', justifyContent: 'space-between', width: '100%', gap: '8px', alignItems: 'center' },
   sectionTitle: { margin: 0, fontSize: '18px', fontWeight: 600 },
   caption: { fontSize: '12px', color: tokens.colorNeutralForeground3 },
@@ -80,7 +105,16 @@ const useStyles = makeStyles({
   },
   section: { padding: '20px 24px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, display: 'flex', flexDirection: 'column', gap: '16px' },
   sectionLabel: { fontSize: '13px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', margin: 0 },
-  number: { color: tokens.colorNeutralForeground3, fontSize: '12px' },
+  number: {
+    display: 'inline-grid', placeItems: 'center', width: '26px', height: '26px', borderRadius: '50%', fontSize: '11px', fontWeight: 800,
+    color: christmasPalette.snow, backgroundColor: tokens.colorBrandBackground, boxShadow: `inset -3px -3px 6px rgba(0, 0, 0, 0.25)`
+  },
+  numberGreen: { backgroundColor: tokens.colorPaletteGreenBackground3 },
+  numberGold: { backgroundColor: tokens.colorPalettePeachBackground2, color: tokens.colorPalettePeachForeground2 },
+  candy: {
+    height: '8px', borderRadius: '16px 16px 0 0',
+    backgroundImage: `repeating-linear-gradient(135deg, ${tokens.colorBrandBackground} 0 12px, ${christmasPalette.snow} 12px 24px, ${tokens.colorPaletteGreenBackground3} 24px 36px, ${christmasPalette.snow} 36px 48px)`
+  },
   swatches: { display: 'flex', gap: '8px', flexWrap: 'wrap' },
   swatch: {
     minWidth: '44px', width: '44px', height: '44px', padding: 0, borderRadius: '50%',
@@ -97,7 +131,6 @@ const useStyles = makeStyles({
   warning: { fontSize: '12px', lineHeight: '1.5', padding: '8px 12px', borderRadius: '8px', color: tokens.colorPaletteYellowForeground2, backgroundColor: tokens.colorPaletteYellowBackground2 },
   status: { minHeight: '20px', fontSize: '12px', margin: '8px 0 0', color: tokens.colorNeutralForeground2 },
   file: { width: '100%', fontFamily: tokens.fontFamilyBase, fontSize: '13px', color: tokens.colorNeutralForeground1 },
-  viewBar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', width: '100%', gap: '8px', margin: '8px 0 12px' },
   viewControls: { display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', margin: '4px 0 12px' },
   tiles: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: '8px' },
   tile: {
@@ -105,6 +138,21 @@ const useStyles = makeStyles({
     borderRadius: '10px', fontSize: '12px', fontWeight: 600, lineHeight: '1.25'
   },
   thumb: { width: '100%', aspectRatio: '1 / 1', borderRadius: '6px', display: 'block' }
+});
+
+const bulbColours = [christmasPalette.berry, christmasPalette.gold, '#2FB36B', christmasPalette.ice];
+const bulbs = Array.from({ length: 24 }, (_, index) => {
+  const x = 20 + index * (960 / 23);
+  const phase = (x % 125) / 125;
+  return { x, y: 6 + Math.sin(phase * Math.PI) * 13, colour: bulbColours[index % bulbColours.length] };
+});
+const snowflakes = Array.from({ length: 64 }, (_, index) => {
+  const seed = Math.sin(index * 12.9898) * 43758.5453;
+  const random = (offset: number): number => { const value = Math.sin(seed + offset) * 10000; return value - Math.floor(value); };
+  return {
+    x: Math.round(random(1) * 1000) / 10, y: Math.round(random(2) * 1000) / 10, size: 1 + random(3) * 2.4,
+    opacity: 0.45 + random(4) * 0.5, duration: 7 + random(5) * 8, delay: random(6) * 12
+  };
 });
 
 class DesignerErrorBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
@@ -124,10 +172,8 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
   const [busy, setBusy] = React.useState(false);
   const [spin, setSpin] = React.useState(false);
   const [webglUnavailable, setWebglUnavailable] = React.useState(false);
-  const svg = React.useRef<SVGSVGElement>(null);
   const viewer = React.useRef<Jumper3DHandle>(null);
   const panels = React.useMemo(() => buildPanels(design), [design]);
-  const view = webglUnavailable ? '2d' : design.view;
   const fileInput = React.useRef<HTMLInputElement>(null);
   const upload = React.useRef<AbortController>();
   const alive = React.useRef(true);
@@ -142,11 +188,11 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
   React.useEffect(() => {
     let active = true;
     const timeout = setTimeout(() => {
-      props.onPublish(`Christmas jumper designer; ${mode}. ${summary} Available actions: edit, switch 2D/3D, rotate, reset, download ${view === '3d' ? 'PNG' : 'SVG'}, discuss design. No order placed.`)
+      props.onPublish(`Christmas jumper designer; ${mode}. ${summary} Available actions: edit, rotate the 3D jumper, reset, download PNG, discuss design. No order placed.`)
         .catch(() => { if (active) setError('The design is still local, but Copilot context could not be updated.'); });
     }, 200);
     return () => { active = false; clearTimeout(timeout); };
-  }, [props.onPublish, mode, summary, view]);
+  }, [props.onPublish, mode, summary]);
 
   const change = (patch: Partial<JumperDesign>): void => {
     props.service.update(patch);
@@ -200,21 +246,9 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
 
   const download = (): void => {
     try {
-      if (view === '3d') {
-        if (!viewer.current) throw new Error('No 3D view');
-        save(viewer.current.snapshot(), 'mindweave-christmas-jumper-3d.png');
-        setStatus('PNG of the current 3D angle downloaded.');
-        return;
-      }
-      if (!svg.current) throw new Error('No preview');
-      const copy = svg.current.cloneNode(true) as SVGSVGElement;
-      copy.setAttribute('width', '1280');
-      copy.setAttribute('height', '760');
-      const serialized = new XMLSerializer().serializeToString(copy);
-      const url = URL.createObjectURL(new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' }));
-      save(url, `mindweave-christmas-jumper-${design.side}.svg`);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setStatus(`SVG of the ${design.side} downloaded with your current wording, colours and artwork.`);
+      if (!viewer.current) throw new Error('No 3D view');
+      save(viewer.current.snapshot(), 'christmas-jumper-3d.png');
+      setStatus('PNG of the current 3D angle downloaded.');
     } catch {
       setError('The design could not be downloaded in this host.');
     }
@@ -225,56 +259,66 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
     setSpin(false);
   }, []);
 
+  const showSide = (side: 'front' | 'back' | undefined): void => {
+    if (!side) return;
+    setSpin(false);
+    viewer.current?.face(side);
+  };
+
   const lowContrast = design.text.length > 0 && textContrast(design) < 4.5;
   return (
     <main className={styles.root} aria-label="Christmas jumper designer" data-mode={mode}>
       <header className={styles.header}>
-        <div>
-          <span className={styles.brand}>Mindweave / Festive studio</span>
-          <h1 className={styles.title}>A little festive, a lot of you.</h1>
-          <p className={styles.subtitle}>Weave your own Christmas jumper. Thread suggests; you decide.</p>
+        <svg className={styles.snow} aria-hidden="true">{snowflakes.map((flake, index) => (
+          <circle key={index} className={styles.flake} cx={`${flake.x}%`} cy={`${flake.y}%`} r={flake.size}
+            style={{ opacity: flake.opacity, animationDuration: `${flake.duration}s`, animationDelay: `-${flake.delay}s` }} />
+        ))}</svg>
+        <svg className={styles.lights} viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 6Q62 34 125 8T250 8T375 8T500 8T625 8T750 8T875 8T1000 6" fill="none" stroke="#1D3B2C" strokeWidth="2" />
+          {bulbs.map((bulb, index) => (
+            <g key={index} className={styles.bulb} style={{ animationDelay: `${(index % 5) * 0.45}s` }}>
+              <circle cx={bulb.x} cy={bulb.y + 9} r="9" fill={bulb.colour} opacity="0.35" />
+              <rect x={bulb.x - 2.5} y={bulb.y - 2} width="5" height="5" rx="1" fill="#2F4A3A" />
+              <ellipse cx={bulb.x} cy={bulb.y + 9} rx="4.5" ry="7" fill={bulb.colour} />
+            </g>
+          ))}
+        </svg>
+        <div className={styles.headerText}>
+          <span className={styles.eyebrow}>The Ugly Christmas Jumper Workshop</span>
+          <h1 className={styles.title}>Knit yourself something festive.</h1>
+          <p className={styles.subtitle}>Pick your colours, add wording and artwork, then spin your jumper round in 3D.</p>
         </div>
-        <span className={styles.spark}>Made of good ideas</span>
-        <svg className={styles.thread} viewBox="0 0 400 44" aria-hidden="true">
-          <path d="M0 33Q90-24 200 28T400 22 M0 41Q110-15 230 32T400 8 M0 21Q90 54 210 10T400 33" stroke="currentColor" fill="none" strokeWidth="2" />
+        <span className={styles.badge}>Ho ho ho!</span>
+        <svg className={styles.hills} viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 30Q120 6 260 26T540 22T800 18T1000 26V48H0Z" style={{ fill: tokens.colorNeutralBackground2, opacity: 0.55 }} />
+          <path d="M0 40Q160 20 340 36T700 32T1000 38V48H0Z" style={{ fill: tokens.colorNeutralBackground2 }} />
         </svg>
       </header>
       <div className={styles.layout}>
         <section className={styles.previewPanel} aria-label="Live garment preview">
           <div className={styles.previewHeading}>
             <h2 className={styles.sectionTitle}>Your festive knit</h2>
-            <span className={styles.caption}>{view === '3d' ? '3D · Drag the jumper or handles' : `2D flat lay · ${design.side === 'back' ? 'Back' : 'Front'}`}</span>
-          </div>
-          <div className={styles.viewBar}>
-            <TabList size="small" selectedValue={view} aria-label="Preview mode" onTabSelect={(_, data) => change({ view: data.value as JumperDesign['view'] })}>
-              <Tab value="2d">2D flat lay</Tab>
-              <Tab value="3d" disabled={webglUnavailable}>3D view</Tab>
-            </TabList>
+            <span className={styles.caption}>3D · Drag the jumper or handles</span>
           </div>
           <div className={styles.preview}>
-            {view === '3d'
-              ? <Jumper3D ref={viewer} design={design} panels={panels} targetDocument={props.targetDocument} spin={spin} onUnavailable={onUnavailable} label="Your Christmas jumper in 3D" />
-              : <JumperPreview2D design={design} panels={panels} svgRef={svg} />}
+            {webglUnavailable
+              ? <div className={styles.unavailable} role="status">3D needs WebGL, which this host or device does not provide. You can still edit your design, discuss it with Copilot and try again on another device.</div>
+              : <Jumper3D ref={viewer} design={design} panels={panels} targetDocument={props.targetDocument} spin={spin} onUnavailable={onUnavailable} label="Your Christmas jumper in 3D" />}
           </div>
-          {view === '3d'
-            ? <div className={styles.viewControls} role="group" aria-label="3D view controls">
-              <Button size="small" icon={<ArrowRotateCounterclockwise24Regular />} onClick={() => { setSpin(false); viewer.current?.turn(-Math.PI / 4); }}>Turn left</Button>
-              <Button size="small" icon={<ArrowRotateClockwise24Regular />} onClick={() => { setSpin(false); viewer.current?.turn(Math.PI / 4); }}>Turn right</Button>
-              <Button size="small" onClick={() => { setSpin(false); viewer.current?.face('front'); }}>Show front</Button>
-              <Button size="small" onClick={() => { setSpin(false); viewer.current?.face('back'); }}>Show back</Button>
-              <ToggleButton size="small" checked={spin} icon={spin ? <Pause24Regular /> : <Play24Regular />} onClick={() => setSpin(value => !value)}>{spin ? 'Stop spinning' : 'Spin'}</ToggleButton>
-            </div>
-            : <div className={styles.viewControls} role="group" aria-label="Flat lay side">
-              <ToggleButton size="small" checked={design.side === 'front'} onClick={() => change({ side: 'front' })}>Front</ToggleButton>
-              <ToggleButton size="small" checked={design.side === 'back'} onClick={() => change({ side: 'back' })}>Back</ToggleButton>
-            </div>}
-          {webglUnavailable && <p className={styles.hint} role="status">3D needs WebGL, which this host or device does not provide. The 2D flat lay shows the same design.</p>}
+          {!webglUnavailable && <div className={styles.viewControls} role="group" aria-label="3D view controls">
+            <Button size="small" icon={<ArrowRotateCounterclockwise24Regular />} onClick={() => { setSpin(false); viewer.current?.turn(-Math.PI / 4); }}>Turn left</Button>
+            <Button size="small" icon={<ArrowRotateClockwise24Regular />} onClick={() => { setSpin(false); viewer.current?.turn(Math.PI / 4); }}>Turn right</Button>
+            <Button size="small" onClick={() => { setSpin(false); viewer.current?.face('front'); }}>Show front</Button>
+            <Button size="small" onClick={() => { setSpin(false); viewer.current?.face('back'); }}>Show back</Button>
+            <ToggleButton size="small" checked={spin} icon={spin ? <Pause24Regular /> : <Play24Regular />} onClick={() => setSpin(value => !value)}>{spin ? 'Stop spinning' : 'Spin'}</ToggleButton>
+          </div>}
           <p className={styles.summary}>{colourName(design.colour)} · {patternLabels[design.pattern]} · {motifLabels[design.motif]}<br />{design.text || 'No lettering'}</p>
-          <Button appearance="primary" icon={<ArrowDownload24Regular />} onClick={download}>Download design</Button>
+          <Button appearance="primary" icon={<ArrowDownload24Regular />} disabled={webglUnavailable} onClick={download}>Download design</Button>
           {mode !== 'fullscreen' && props.canExpand && <Button appearance="subtle" icon={<ArrowExpand24Regular />} disabled={busy} onClick={() => { runAction(props.onExpand, 'Full-screen view requested.').catch(() => undefined); }}>View in full screen</Button>}
           <p className={styles.status} role="status">{status}</p>
         </section>
         <section className={styles.controls} aria-label="Design controls">
+          <div className={styles.candy} aria-hidden="true" />
           <div className={styles.section}>
             <h2 className={styles.sectionLabel}><span className={styles.number}>01</span> Choose your colours</h2>
             <Field label={`Fabric · ${colourName(design.colour)}`}>
@@ -301,7 +345,7 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
             </Field>
           </div>
           <div className={styles.section}>
-            <h2 className={styles.sectionLabel}><span className={styles.number}>02</span> Make it personal</h2>
+            <h2 className={styles.sectionLabel}><span className={mergeClasses(styles.number, styles.numberGreen)}>02</span> Make it personal</h2>
             <Field label="Text on your jumper" hint={`${design.text.length}/40 characters · Leave empty for no lettering`}>
               <Input value={design.text} maxLength={40} placeholder="Your festive message" onChange={(_, data) => change({ text: data.value })} />
             </Field>
@@ -313,7 +357,7 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
             </div>
             <div className={styles.pair}>
               <Field label="Text placement">
-                <Select value={design.textPlacement} onChange={(_, data) => change({ textPlacement: data.value as JumperDesign['textPlacement'], side: data.value === 'back' ? 'back' : data.value === 'chest' || data.value === 'centre' || data.value === 'hem' ? 'front' : design.side })}>
+                <Select value={design.textPlacement} onChange={(_, data) => { change({ textPlacement: data.value as JumperDesign['textPlacement'] }); showSide(data.value === 'back' ? 'back' : data.value.endsWith('sleeve') ? undefined : 'front'); }}>
                   {textPlacements.map(placement => <option key={placement} value={placement}>{placementLabels[placement]}</option>)}
                 </Select>
               </Field>
@@ -326,7 +370,7 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
             {lowContrast && <div className={styles.warning} role="status">Low lettering contrast. Try a darker text colour on light fabric, or cream on dark fabric.</div>}
           </div>
           <div className={styles.section}>
-            <h2 className={styles.sectionLabel}><span className={styles.number}>03</span> Choose your artwork</h2>
+            <h2 className={styles.sectionLabel}><span className={mergeClasses(styles.number, styles.numberGold)}>03</span> Choose your artwork</h2>
             <div role="group" aria-label="Artwork" className={styles.tiles}>
               {motifs.filter(motif => motif !== 'custom' || design.image).map(motif => (
                 <Button key={motif} className={`${styles.tile} ${design.motif === motif ? styles.selected : ''}`} aria-pressed={design.motif === motif} onClick={() => change({ motif })}>
@@ -337,7 +381,7 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
             </div>
             {design.motif !== 'none' && <div className={styles.pair}>
               <Field label="Artwork placement">
-                <Select value={design.motifPlacement} onChange={(_, data) => change({ motifPlacement: data.value as JumperDesign['motifPlacement'], side: data.value === 'back' ? 'back' : 'front' })}>
+                <Select value={design.motifPlacement} onChange={(_, data) => { change({ motifPlacement: data.value as JumperDesign['motifPlacement'] }); showSide(data.value === 'back' ? 'back' : 'front'); }}>
                   {motifPlacements.map(placement => <option key={placement} value={placement}>{motifPlacementLabels[placement]}</option>)}
                 </Select>
               </Field>

@@ -1,6 +1,6 @@
 {
   "generator": "1.24.0-rc.0",
-  "pluginName": "Mindweave festive",
+  "pluginName": "Ugly Xmas Jumper",
   "solutionId": "55466ca2-df2b-4cad-a6e9-b6ba8b41bedc",
   "components": [
     {
@@ -19,15 +19,14 @@
         "textWrap",
         "motif",
         "baubles",
-        "pattern",
-        "view"
+        "pattern"
       ]
     }
   ],
   "media": [
     {
       "name": "Knitted jumper panels, reindeer, arcade chomper, snowflake, baubles and patterns",
-      "source": "Original vector artwork in services/JumperArtwork.ts, rendered by components/ArtworkSvg.tsx (2D) and components/paintArtwork.ts (3D textures)",
+      "source": "Original vector artwork in services/JumperArtwork.ts, painted by components/paintArtwork.ts into 3D textures (and components/ArtworkSvg.tsx for picker thumbnails)",
       "license": "Repository license",
       "externalRequests": false
     },

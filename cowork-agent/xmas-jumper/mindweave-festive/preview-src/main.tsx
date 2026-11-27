@@ -11,8 +11,7 @@ const service = new MockDesignService({
   textPlacement: input('textPlacement'),
   textWrap: input('textWrap'),
   motif: input('motif'),
-  pattern: input('pattern'),
-  view: input('view')
+  pattern: input('pattern')
 });
 const root = createRoot(document.getElementById('root')!);
 const evidence = document.getElementById('context')!;

@@ -6,13 +6,14 @@ describe('Christmas jumper design', () => {
   it('normalises a partial prompt to a useful design and applies every supported input', () => {
     const draft = normaliseInputs({
       colour: 'ice-blue', trimColour: 'green', text: 'Snow day', textColour: '#192c46', textPlacement: 'back', textWrap: 'arch',
-      motif: 'chomper', baubles: false, pattern: 'plain', view: '3d'
+      motif: 'chomper', baubles: false, pattern: 'plain'
     });
     expect(draft).toMatchObject({
       colour: '#9BD8EE', trimColour: '#176247', text: 'Snow day', textColour: '#192C46', textPlacement: 'back', textWrap: 'arch',
-      motif: 'chomper', baubles: false, pattern: 'plain', view: '3d', side: 'back'
+      motif: 'chomper', baubles: false, pattern: 'plain'
     });
-    expect(normaliseInputs({})).toMatchObject({ text: 'Merry & bright', motif: 'reindeer', textPlacement: 'chest', textWrap: 'single', view: '2d' });
+    expect(normaliseInputs({})).toMatchObject({ text: 'Merry & bright', motif: 'reindeer', textPlacement: 'chest', textWrap: 'single' });
+    expect(describeDesign(draft)).toContain('3D rotatable view');
     expect(normaliseInputs({ motif: 'custom' as never, textWrap: 'spiral' as never }).motif).toBe('reindeer');
   });
 
@@ -65,7 +66,8 @@ describe('Christmas jumper design', () => {
   it('exports only optional described portable parameters', () => {
     expect(JSON.stringify(schema)).not.toMatch(/maxLength|minLength|minimum|maximum/);
     const properties = (schema as { properties: Record<string, { description: string }> }).properties;
-    expect(Object.keys(properties)).toHaveLength(10);
+    expect(Object.keys(properties)).toHaveLength(9);
+    expect(properties).not.toHaveProperty('view');
     Object.values(properties).forEach(property => expect(property.description.length).toBeGreaterThan(0));
     expect((schema as { required?: string[] }).required).toBeUndefined();
   });

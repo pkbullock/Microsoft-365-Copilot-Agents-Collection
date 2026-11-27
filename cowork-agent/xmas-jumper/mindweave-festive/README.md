@@ -1,17 +1,18 @@
-# Mindweave festive
+# Ugly Christmas Jumper
 
 One SPFx Copilot UX Component generated with SharePoint Yeoman `1.24.0-rc.0`. The [approved brief](../README.md) and [build plan](../todo.md) explain its scope and visual contract.
 
 ## Features
 
-- **2D flat lay and 3D view.** The 2D view is a detailed SVG flat lay with front and back sides. The 3D view uses [three.js](https://threejs.org/) (MIT, `three@0.187.0`) to show a knitted torso, tapered sleeves that curve out of the armholes into the body, and a ribbed collar. Rotate it by grabbing the jumper with the mouse, by dragging the turntable handle (turn) or the side handle (tilt), with the keyboard (arrow keys, Home = front, End = back; both handles are focusable sliders), with buttons, or with spin.
-- **One artwork model for both views.** `services/JumperArtwork.ts` describes the body and each sleeve as flat panels that wrap all the way around. The 2D view draws the visible half of each panel; the 3D view paints the same panels as wrap-around canvas textures with a stitch bump map. Both views always show the same design.
+- **3D view as standard.** The designer always opens in 3D. It uses [three.js](https://threejs.org/) (MIT, `three@0.187.0`) to show a knitted torso, tapered sleeves that curve out of the armholes into the body, and a ribbed collar. Rotate it by grabbing the jumper with the mouse, by dragging the turntable handle (turn) or the side handle (tilt), with the keyboard (arrow keys, Home = front, End = back; both handles are focusable sliders), with buttons, or with spin.
+- **Wrap-around artwork.** `services/JumperArtwork.ts` describes the body and each sleeve as flat panels that wrap all the way around; the 3D view paints them as canvas textures with a stitch bump map. Choosing back placement for text or artwork turns the jumper to show its back.
+- **Christmas theme.** A night-sky header with twinkling string lights, falling snow and snowy hills; holly-red controls, evergreen and gold accents, a candy-cane stripe and bauble step numbers. Frosty light mode and midnight dark mode. Animations stop when reduced motion is requested.
 - **Patterns on the body and sleeves.** Fair isle, snowflakes or plain knit, with a pattern accent colour. Sleeve bands run across the arm and follow the sleeve angle (20–75°). In 3D, patterns go all the way around.
 - **Text.** Choose the colour, size, placement (across the chest, centre front, above the hem, on the back, or down either sleeve) and wrapping (single line, wrap onto up to three lines, arched, or all the way around). Wording on a sleeve runs along the arm; an arch on a sleeve becomes a single line.
 - **Artwork.** Built-in reindeer, an arcade chomper (Pac-Man style), an ornate snowflake, the Microsoft 365 Copilot logo, your own local image, or none. Artwork can sit centre front, as a chest badge or centre back, at 60–140% size. Hanging baubles are optional.
 - Christmas red, ice blue and evergreen presets plus custom fabric and trim colours.
 - Inline and full-screen views keep the same draft. Reset returns to the starting prompt.
-- Download exports an SVG of the current 2D side, or a transparent PNG of the current 3D angle.
+- Download exports a transparent PNG of the current 3D angle.
 
 Images are processed locally into raster PNG data. Accepted inputs: PNG, JPEG or WebP, at most 2 MB and 16 million pixels. An uploaded image is selected as the artwork; removing it returns to the prompt's artwork. The Copilot logo comes from `assets/m365-copilot---600.png` and is inlined once by `scripts/generate-media-catalog.mjs`. `npm run check` fails if `services/mediaCatalog.ts` is out of date. Inline data keeps WebGL textures untainted and avoids runtime asset requests. Copilot receives design settings, not image pixels or filenames. Wording and colour choices are included in the user-triggered discussion.
 
@@ -32,17 +33,17 @@ open preview/index.html
 
 ## Deploy
 
-Upload [`sharepoint/solution/mindweave-festive.sppkg`](sharepoint/solution/mindweave-festive.sppkg) to the tenant app catalog and deploy it. The package includes its generated Teams/Copilot agent archive; a separate copy is produced at `teams/mindweave-festive.zip`. Follow your tenant's supported SPFx Copilot Component installation policy.
+Upload [`sharepoint/solution/mindweave-festive.sppkg`](sharepoint/solution/mindweave-festive.sppkg) to the tenant app catalog and deploy it. The package includes its generated Teams/Copilot agent archive; a separate copy is produced at `teams/ugly-xmas-jumper.zip`. Follow your tenant's supported SPFx Copilot Component installation policy.
 
 For authenticated developer review, replace `{tenantDomain}` in `config/serve.json` with your tenant domain and run `npm start`. The target page is `/_layouts/CopilotWorkbench.aspx`.
 
 ## Verified evidence
 
-15 unit tests and 12 browser tests passed.
+15 unit tests and 11 browser tests passed.
 
 - **Unit tests** cover the model, the artwork layout and the host adapter.
 - **Browser tests** cover:
-  - export contents, including the SVG and the PNG signature and size;
+  - export contents, including the PNG signature and size and that edits change the image;
   - text placement and wrapping;
   - every built-in motif;
   - sleeve angle;
@@ -54,17 +55,17 @@ For authenticated developer review, replace `{tenantDomain}` in `config/serve.js
   - light and dark layouts at 360, 768 and 1280 px;
   - keyboard access and 200% zoom.
 
-The final Heft build had zero lint warnings or errors. The production component bundle is about 1,003 KiB (1,027,079 bytes), under the 1 MiB review threshold; three.js is most of it. The `.sppkg` is about 378 KB.
+The final Heft build had zero lint warnings or errors. The production component bundle is about 919 KiB (941,118 bytes), under the 1 MiB review threshold; three.js is most of it. The `.sppkg` is about 315 KB.
 
 Screenshots: [`assets/designer-fullscreen.png`](assets/designer-fullscreen.png), [`assets/designer-3d.png`](assets/designer-3d.png), [`assets/designer-inline.png`](assets/designer-inline.png), [`assets/designer-dark-mobile.png`](assets/designer-dark-mobile.png). Machine-readable results and the package hash are in `evidence/`; the clean-copy offline dependency-install and shipping rehearsal also passed.
 
 ## Limits
 
-This is a local illustration demo, not an ordering or manufacturing system. Closing the component discards its draft; download a design to keep it. Downloads are SVG or PNG illustrations, not production knitting patterns. The 3D view needs WebGL. Without it, the designer says so, disables the 3D tab and keeps the 2D flat lay. Text measurement uses a deterministic estimate, so very wide fonts may sit slightly differently in 2D and 3D.
+This is a local illustration demo, not an ordering or manufacturing system. Closing the component discards its draft; download a design to keep it. Downloads are PNG illustrations, not production knitting patterns. The 3D view needs WebGL. Without it, the designer says so, keeps editing and Copilot discussion available, and disables download. Text measurement uses a deterministic estimate, so very wide fonts may sit slightly differently from the estimate.
 
 The Microsoft 365 Copilot logo is the full-colour file supplied in `assets/`, used as is. It is not an outline version. It is a Microsoft trademark and is not covered by the repository licence. The arcade chomper is an original Pac-Man-style homage, not the trademarked character artwork.
 
-The supplied brand manual references logo artwork that is absent, so the interface does not recreate the Mindweave logo. The generated app icons remain generic scaffold artwork.
+The interface uses a Christmas theme rather than the Mindweave brand palette. The project and plugin names are unchanged. The generated app icons remain generic scaffold artwork.
 
 The reference requires an SPFx release-candidate baseline. Dependency installation reports upstream deprecations/audit findings; this work does not change that preview framework or claim production security certification.
 

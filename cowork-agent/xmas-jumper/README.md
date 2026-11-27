@@ -1,12 +1,12 @@
-# Mindweave Christmas jumper designer
+# Ugly Christmas Jumper designer
 
-An offline SPFx Copilot UX Component for creating a festive jumper. Thread suggests; you decide.
+An offline SPFx Copilot UX Component for creating a festive jumper. Jingles the knitting elf suggests; you decide.
 
 ## Approved brief
 
 One independently routed component, `ChristmasJumperDesigner`, opens a compact inline editor or an isolated full-screen design studio. Both views edit the same instance-local design. This is not a Copilot Studio agent or a SharePoint web part.
 
-The knitted jumper is the signature visual, shown as a 2D flat lay or a rotatable three.js 3D model. Both views use the same artwork. You can:
+The knitted jumper is the signature visual, shown as a rotatable three.js 3D model. You can:
 
 - edit the fabric, trim and pattern-accent colours;
 - add wording, choosing its placement (chest, centre, hem, back or a sleeve) and wrapping (single, wrapped, arched or all the way around);
@@ -16,21 +16,21 @@ The knitted jumper is the signature visual, shown as a 2D flat lay or a rotatabl
 
 Reset the draft or download the design. Nothing is ordered or uploaded to a service.
 
-The Mindweave brand manual supplies Linen surfaces, Aubergine/Twilight headers, Loom Purple controls, restrained Spark Orange decoration, sentence-case headings, Aptos/Segoe typography and a single flowing thread band. Logo artwork is not included in this folder, so the UI uses ordinary organisation text, not a recreated logo.
+The frame uses a Christmas theme: a night-sky header with twinkling string lights, falling snow and snowy hills, holly-red controls with evergreen and gold accents, a candy-cane stripe, frosty light mode and midnight dark mode, with Aptos/Segoe typography. It replaces the earlier Mindweave brand palette.
 
 ## Design contract
 
-- Inline: short branded header, large garment preview, compact labelled editing controls.
+- Inline: short festive header, large garment preview, compact labelled editing controls.
 - Full screen: the same live garment alongside a wider editing panel, with design details and export.
 - Fabric presets: Christmas red, ice blue, evergreen; colours remain garment content, not interface accents.
 - Accessible labels, visible focus, non-colour selection indicators, reduced motion, dark mode and reflow at 360, 768 and 1280 pixels.
 - Session-local design, no runtime network calls; image selection accepts local PNG/JPEG/WebP files.
-- 3D view: sleeves joined to the body; rotate by grabbing the jumper, dragging turn/tilt handles, keyboard or buttons, plus optional spin; falls back to 2D with an explanation when WebGL is unavailable.
-- Export is a downloadable design illustration (SVG in 2D, PNG in 3D), not a manufacturing specification.
+- 3D view: sleeves joined to the body; rotate by grabbing the jumper, dragging turn/tilt handles, keyboard or buttons, plus optional spin; when WebGL is unavailable the designer explains this and keeps editing available.
+- Export is a downloadable PNG of the current 3D angle, not a manufacturing specification.
 
 ## Routing
 
-Tool: `ChristmasJumperDesignerTool` (the generated tool for `ChristmasJumperDesigner`). Use for visual Christmas jumper design in 2D or 3D, colours, wording placement and wrapping, patterns, baubles and artwork. Do not use for ordering garments, prices, fulfilment, or unrelated clothing advice.
+Tool: `ChristmasJumperDesignerTool` (the generated tool for `ChristmasJumperDesigner`). Use for visual Christmas jumper design in 3D, colours, wording placement and wrapping, patterns, baubles and artwork. Do not use for ordering garments, prices, fulfilment, or unrelated clothing advice.
 
 Example prompts:
 
@@ -45,9 +45,9 @@ Follow [the approved plan](todo.md) and [the golden creation rules](agentic-crea
 
 The complete project is in [`mindweave-festive/`](mindweave-festive/README.md). The production package is [`mindweave-festive/sharepoint/solution/mindweave-festive.sppkg`](mindweave-festive/sharepoint/solution/mindweave-festive.sppkg).
 
-![Mindweave Christmas jumper studio](mindweave-festive/assets/designer-fullscreen.png)
+![Christmas jumper workshop](mindweave-festive/assets/designer-fullscreen.png)
 
-![Mindweave Christmas jumper in 3D](mindweave-festive/assets/designer-3d.png)
+![Christmas jumper in 3D](mindweave-festive/assets/designer-3d.png)
 
 ## Run locally
 

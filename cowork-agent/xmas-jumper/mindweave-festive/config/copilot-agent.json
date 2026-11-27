@@ -3,10 +3,10 @@
   "agents": [
     {
       "name": {
-        "default": "Mindweave festive"
+        "default": "Ugly Xmas Jumper"
       },
       "description": {
-        "default": "Design a Christmas jumper in 2D or 3D with colours, wording, patterns and artwork."
+        "default": "Design a Christmas jumper in 3D with colours, wording, patterns and artwork."
       },
       "components": [
         "00768acb-1178-414d-b716-72feab48c24f"

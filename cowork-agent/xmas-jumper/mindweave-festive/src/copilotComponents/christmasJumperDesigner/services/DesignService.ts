@@ -80,8 +80,6 @@ export interface JumperDesign {
   readonly imageSize: number;
   readonly pattern: Pattern;
   readonly armAngle: number;
-  readonly view: '2d' | '3d';
-  readonly side: 'front' | 'back';
   readonly image?: FrontImage;
 }
 
@@ -138,9 +136,7 @@ export function normaliseInputs(inputs: IChristmasJumperDesignerCopilotComponent
     motifPlacement: 'front',
     imageSize: 100,
     pattern: pick(patterns, inputs.pattern, 'fair-isle'),
-    armAngle: 55,
-    view: inputs.view === '3d' ? '3d' : '2d',
-    side: inputs.textPlacement === 'back' ? 'back' : 'front'
+    armAngle: 55
   };
 }
 
@@ -181,9 +177,7 @@ export class MockDesignService implements IDesignService {
       motifPlacement: pick(motifPlacements, next.motifPlacement, previous.motifPlacement),
       imageSize: clamp(next.imageSize, 60, 140, previous.imageSize),
       pattern: pick(patterns, next.pattern, previous.pattern),
-      armAngle: clamp(next.armAngle, 20, 75, previous.armAngle),
-      view: next.view === '3d' ? '3d' : '2d',
-      side: next.side === 'back' ? 'back' : 'front'
+      armAngle: clamp(next.armAngle, 20, 75, previous.armAngle)
     });
     this._notify();
   };
@@ -207,8 +201,7 @@ export function describeDesign(design: JumperDesign): string {
     `wording ${JSON.stringify(design.text || '(none)')} in ${colourName(design.textColour)} at ${design.textSize}px, ` +
     `${wrapLabels[design.textWrap].toLowerCase()}, ${placementLabels[design.textPlacement].toLowerCase()}; ` +
     `artwork ${motif}${design.motif === 'none' ? '' : ` at ${motifPlacementLabels[design.motifPlacement].toLowerCase()}, size ${design.imageSize}%`}; ` +
-    `baubles ${design.baubles ? 'on' : 'off'}; sleeves angled ${design.armAngle}°; ` +
-    `${design.view === '3d' ? '3D rotatable view' : `2D flat lay, ${design.side} view`}.`;
+    `baubles ${design.baubles ? 'on' : 'off'}; sleeves angled ${design.armAngle}°; 3D rotatable view.`;
 }
 
 export function textContrast(design: Pick<JumperDesign, 'colour' | 'textColour'>): number {
