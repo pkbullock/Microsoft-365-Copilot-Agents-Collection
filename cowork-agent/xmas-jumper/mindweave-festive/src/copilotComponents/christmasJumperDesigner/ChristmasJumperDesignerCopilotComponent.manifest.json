@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-component-manifest.schema.json",
+  "id": "00768acb-1178-414d-b716-72feab48c24f",
+  "alias": "ChristmasJumperDesignerCopilotComponent",
+  "componentType": "CopilotComponent",
+  "copilotType": "Ux",
+  "version": "*",
+  "manifestVersion": 2,
+
+  "capabilities": {
+    "availableDisplayModes": ["inline", "fullscreen"]
+  },
+
+  "tools": [
+    {
+      "name": "ChristmasJumperDesignerTool",
+      "description": {
+        "default": "Use for interactively designing a Christmas jumper in 2D or 3D with fabric colours, wording placement and wrapping, knitted patterns, baubles, built-in artwork (reindeer, arcade chomper, snowflake, Microsoft 365 Copilot logo) and locally selected images. Do not use for ordering, pricing, fulfilment or unrelated clothing advice."
+      },
+      "propertiesSchema": {
+        "id": "$../../../lib/copilotComponents/christmasJumperDesigner/ChristmasJumperDesignerCopilotComponentProperties.js:default;"
+      }
+    }
+  ]
+}

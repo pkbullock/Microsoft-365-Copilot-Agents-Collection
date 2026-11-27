@@ -1,0 +1,48 @@
+{
+  "generator": "1.24.0-rc.0",
+  "pluginName": "Mindweave festive",
+  "solutionId": "55466ca2-df2b-4cad-a6e9-b6ba8b41bedc",
+  "components": [
+    {
+      "name": "ChristmasJumperDesigner",
+      "id": "00768acb-1178-414d-b716-72feab48c24f",
+      "tool": "ChristmasJumperDesignerTool",
+      "folder": "christmasJumperDesigner",
+      "route": "design",
+      "topology": "isolated",
+      "parameters": [
+        "colour",
+        "trimColour",
+        "text",
+        "textColour",
+        "textPlacement",
+        "textWrap",
+        "motif",
+        "baubles",
+        "pattern",
+        "view"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "name": "Knitted jumper panels, reindeer, arcade chomper, snowflake, baubles and patterns",
+      "source": "Original vector artwork in services/JumperArtwork.ts, rendered by components/ArtworkSvg.tsx (2D) and components/paintArtwork.ts (3D textures)",
+      "license": "Repository license",
+      "externalRequests": false
+    },
+    {
+      "name": "Microsoft 365 Copilot logo",
+      "file": "assets/m365-copilot---600.png",
+      "source": "Supplied by the sample author; inlined once as base64 by scripts/generate-media-catalog.mjs into services/mediaCatalog.ts (sha256 recorded, --check enforced)",
+      "license": "Microsoft trademark; use under Microsoft brand guidelines. Not covered by the repository license.",
+      "externalRequests": false
+    },
+    {
+      "name": "three.js 0.187.0",
+      "source": "npm package three (bundled)",
+      "license": "MIT",
+      "externalRequests": false
+    }
+  ]
+}

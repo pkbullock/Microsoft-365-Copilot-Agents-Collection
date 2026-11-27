@@ -1,0 +1,15 @@
+{
+  "result": "passed",
+  "components": 1,
+  "pins": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@fluentui/react-components": "9.74.6",
+    "@fluentui/react-icons": "2.0.314",
+    "@griffel/react": "1.7.7",
+    "@microsoft/sp-copilot-component": "1.24.0-rc.0",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7"
+  },
+  "sourceGuid": "00768acb-1178-414d-b716-72feab48c24f"
+}

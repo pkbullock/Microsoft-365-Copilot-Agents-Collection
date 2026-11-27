@@ -1,0 +1,5 @@
+tools/node_modules/
+mindweave-festive/node_modules/
+mindweave-festive/preview/
+mindweave-festive/playwright-report/
+mindweave-festive/test-results/

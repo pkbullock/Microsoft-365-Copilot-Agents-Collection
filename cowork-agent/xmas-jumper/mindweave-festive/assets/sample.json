@@ -1,0 +1,69 @@
+[
+  {
+    "name": "mindweave-christmas-jumper-designer",
+    "source": "pnp",
+    "title": "Mindweave Christmas jumper designer",
+    "shortDescription": "An offline Copilot UX Component for designing a personalised Christmas jumper in 2D and 3D.",
+    "longDescription": [
+      "Choose festive fabric, trim and pattern colours; add wording with placement and wrapping options; pick reindeer, arcade chomper, snowflake or Microsoft 365 Copilot artwork, or a local image.",
+      "Patterns run around the body and follow the sleeve angle. A three.js 3D view rotates the same design all the way around.",
+      "A Mindweave-branded inline editor expands to an isolated full-screen studio and exports SVG (2D) or PNG (3D)."
+    ],
+    "products": [
+      "SharePoint",
+      "Microsoft 365 Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "SAMPLE-TYPE",
+        "value": "Copilot Component"
+      },
+      {
+        "key": "CLIENT-SIDE-DEV",
+        "value": "React"
+      },
+      {
+        "key": "SPFX-VERSION",
+        "value": "1.24.0-rc.0"
+      }
+    ],
+    "thumbnails": [
+      {
+        "order": 1,
+        "file": "designer-inline.png",
+        "url": "https://raw.githubusercontent.com/pkbullock/Microsoft-365-Copilot-Agents-Collection/main/cowork-agent/xmas-jumper/mindweave-festive/assets/designer-inline.png",
+        "alt": "Compact Mindweave Christmas jumper editor with live garment preview and personalisation controls"
+      },
+      {
+        "order": 2,
+        "file": "designer-fullscreen.png",
+        "url": "https://raw.githubusercontent.com/pkbullock/Microsoft-365-Copilot-Agents-Collection/main/cowork-agent/xmas-jumper/mindweave-festive/assets/designer-fullscreen.png",
+        "alt": "Full-screen Mindweave festive studio with knitted jumper and colour, lettering and artwork controls"
+      },
+      {
+        "order": 3,
+        "file": "designer-dark-mobile.png",
+        "url": "https://raw.githubusercontent.com/pkbullock/Microsoft-365-Copilot-Agents-Collection/main/cowork-agent/xmas-jumper/mindweave-festive/assets/designer-dark-mobile.png",
+        "alt": "Mobile dark-mode jumper designer with reflowed preview and accessible labelled controls"
+      },
+      {
+        "order": 4,
+        "file": "designer-3d.png",
+        "url": "https://raw.githubusercontent.com/pkbullock/Microsoft-365-Copilot-Agents-Collection/main/cowork-agent/xmas-jumper/mindweave-festive/assets/designer-3d.png",
+        "alt": "Rotatable 3D knitted jumper with wrapped lettering, fair-isle sleeves and Microsoft 365 Copilot artwork"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Paul Bullock",
+        "gitHubAccount": "pkbullock"
+      }
+    ],
+    "references": [
+      {
+        "name": "SPFx Copilot Components",
+        "url": "https://learn.microsoft.com/sharepoint/dev/spfx/"
+      }
+    ]
+  }
+]

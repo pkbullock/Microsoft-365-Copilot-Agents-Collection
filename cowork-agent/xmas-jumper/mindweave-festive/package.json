@@ -1,0 +1,60 @@
+{
+  "name": "mindweave-festive",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.14.0 <23.0.0 || >=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
+  },
+  "scripts": {
+    "test": "heft test --clean",
+    "check": "node scripts/generate-media-catalog.mjs --check && node scripts/validate-intent-components.mjs",
+    "preview:build": "node scripts/build-preview.mjs",
+    "test:visual": "tsc -p tsconfig.validation.json --noEmit && npm run preview:build && playwright test",
+    "ship:mock": "npm run check && npm run test:visual && node scripts/capture-gallery-assets.mjs && node scripts/validate-gallery-assets.mjs && npm run build && node scripts/audit-package.mjs",
+    "build": "heft test --clean --production && heft package-solution --production",
+    "clean": "heft clean",
+    "eject-webpack": "heft eject-webpack",
+    "start": "heft start --clean"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "9.74.6",
+    "@fluentui/react-icons": "2.0.314",
+    "@griffel/react": "1.7.7",
+    "@microsoft/sp-copilot-component": "1.24.0-rc.0",
+    "@microsoft/sp-http": "1.24.0-rc.0",
+    "@microsoft/sp-lodash-subset": "1.24.0-rc.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.187.0",
+    "tslib": "2.3.1",
+    "zod": "3.24.1",
+    "zod-to-json-schema": "3.24.1"
+  },
+  "devDependencies": {
+    "@microsoft/eslint-config-spfx": "1.24.0-rc.0",
+    "@microsoft/eslint-plugin-spfx": "1.24.0-rc.0",
+    "@microsoft/spfx-heft-plugins": "1.24.0-rc.0",
+    "@microsoft/spfx-web-build-rig": "1.24.0-rc.0",
+    "@playwright/test": "1.58.2",
+    "@rushstack/heft": "1.3.2",
+    "@types/jest": "30.0.0",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/three": "0.187.0",
+    "@types/webpack-env": "~1.15.2",
+    "css-loader": "~7.1.2",
+    "esbuild": "0.25.12",
+    "eslint": "9.37.0",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "fflate": "0.8.2",
+    "typescript": "~5.8.0"
+  },
+  "overrides": {
+    "@rushstack/heft": "1.3.2",
+    "qs": ">=6.15.2",
+    "uuid": ">=11.1.1"
+  },
+  "resolutions": {
+    "@types/react": "18.3.31"
+  }
+}

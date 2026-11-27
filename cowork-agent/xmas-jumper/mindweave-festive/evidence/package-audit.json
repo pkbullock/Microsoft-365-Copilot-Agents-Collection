@@ -1,0 +1,18 @@
+{
+  "result": "passed",
+  "package": "sharepoint/solution/mindweave-festive.sppkg",
+  "bytes": 377756,
+  "sha256": "eb2b17e773df75716588d4d1c6304b50718c3d74b1a1ee47d24bca9525ef28e7",
+  "javascriptFiles": [
+    "ClientSideAssets/christmas-jumper-designer-copilot-component.1a6ff34242367c34a6c1.hot-update.js",
+    "ClientSideAssets/christmas-jumper-designer-copilot-component.js",
+    "ClientSideAssets/christmas-jumper-designer-copilot-component_2aeadf27e94bdb5e65ad.js"
+  ],
+  "agentArchiveEmbedded": true,
+  "teamsArchive": "teams/mindweave-festive.zip",
+  "pluginName": "Mindweave festive",
+  "compiledSchemaValidated": true,
+  "runtimeTypes": [
+    "RemoteMCPServer"
+  ]
+}

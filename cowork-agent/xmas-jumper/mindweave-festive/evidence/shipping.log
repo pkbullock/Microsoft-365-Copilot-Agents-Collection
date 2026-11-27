@@ -1,0 +1,110 @@
+npm notice run mindweave-festive@0.0.1 ship:mock
+npm notice run npm run check && npm run test:visual && node scripts/capture-gallery-assets.mjs && node scripts/validate-gallery-assets.mjs && npm run build && node scripts/audit-package.mjs
+npm notice run mindweave-festive@0.0.1 check
+npm notice run node scripts/validate-intent-components.mjs
+Catalog, generated identities, metadata, portable source schemas and baseline pins passed.
+npm notice run mindweave-festive@0.0.1 test:visual
+npm notice run tsc -p tsconfig.validation.json --noEmit && npm run preview:build && playwright test
+npm notice run mindweave-festive@0.0.1 preview:build
+npm notice run node scripts/build-preview.mjs
+Self-contained offline preview: preview/index.html
+
+Running 9 tests using 1 worker
+
+  ✓  1 tests/designer.spec.ts:8:5 › colours, wording, motifs, expansion, context and export follow the live draft (635ms)
+  ✓  2 tests/designer.spec.ts:50:5 › local image appears, exports, removes cleanly and rejects invalid files (535ms)
+  ✓  3 tests/designer.spec.ts:74:9 › visual evidence light at 360px (507ms)
+  ✓  4 tests/designer.spec.ts:74:9 › visual evidence light at 768px (515ms)
+  ✓  5 tests/designer.spec.ts:74:9 › visual evidence light at 1280px (535ms)
+  ✓  6 tests/designer.spec.ts:74:9 › visual evidence dark at 360px (496ms)
+  ✓  7 tests/designer.spec.ts:74:9 › visual evidence dark at 768px (514ms)
+  ✓  8 tests/designer.spec.ts:74:9 › visual evidence dark at 1280px (527ms)
+  ✓  9 tests/designer.spec.ts:89:5 › keyboard access and enlarged text keep controls usable (198ms)
+
+  9 passed (5.3s)
+Captured three current, clipped component gallery screenshots.
+Gallery metadata, PNG dimensions, alt text and asset references passed.
+npm notice run mindweave-festive@0.0.1 build
+npm notice run heft test --clean --production && heft package-solution --production
+ ---- build started ---- 
+[build:clean] Deleted 0 files and 5 folders
+[build:set-browserslist-ignore-old-data-env-var] Setting environment variable BROWSERSLIST_IGNORE_OLD_DATA=1
+[build:sass] Starting...
+[build:static-asset-typings] Processing static assets...
+[build:static-asset-typings] Finished processing static assets.
+[build:copy-javascript] Copied 2 files and linked 0 files
+[build:sass] No SCSS files to process.
+[build:typescript] Using TypeScript version 5.8.3
+[build:typescript] Copied 2 files and linked 0 files
+[build:lint] Using ESLint version 9.37.0
+[build:webpack] Using Webpack version 5.105.4
+[build:webpack] Running Webpack compilation
+[build:copilot-agent] Expanding ai-plugin.json for agent 'Mindweave festive' with 1 component(s) (tool discovery: dynamic)
+[build:copilot-agent] Teams manifest.json version: 1.0.0.1 (content unchanged — reusing '1.0.0.1')
+[build:copilot-agent] Wrote Teams/Copilot app package to /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/teams/mindweave-festive.zip (9424 bytes)
+ ---- build finished (4.173s) ---- 
+ ---- test started ---- 
+[test:clean] Deleted 24 files and 12 folders
+[test:jest] Using Jest version 30.2.0
+[test:jest] 
+[test:jest] Run start. 2 test suites
+[test:jest] START lib-commonjs/copilotComponents/christmasJumperDesigner/ChristmasJumperDesignerCopilotComponent.test.js
+[test:jest] START lib-commonjs/copilotComponents/christmasJumperDesigner/services/DesignService.test.js
+[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/services/DesignService.test.js (duration: 0.318s, 6 passed, 0 failed)
+[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/ChristmasJumperDesignerCopilotComponent.test.js (duration: 2.710s, 4 passed, 0 failed)
+[test:jest] 
+[test:jest] Tests finished:
+[test:jest]   Successes: 10
+[test:jest]   Failures: 0
+[test:jest]   Total: 10
+ ---- test finished (3.672s) ---- 
+-------------------- Finished (7.848s) --------------------
+ ---- package-solution started ---- 
+Found manifest: 00768acb-1178-414d-b716-72feab48c24f.manifest.json
+Found client-side build resource: christmas-jumper-designer-copilot-component_ac269fcef88084d739f6.js
+Found client-side build resource: christmas-jumper-designer-copilot-component_ac269fcef88084d739f6.js.LICENSE.txt
+Found teams icons: mindweave-festive.zip
+Verifying configuration...
+Done!
+
+Normalizing solution information...
+Attempting creating component definitions for {1} manifests
+Created component definitions for {1} manifests
+feature.componentIds not set! Adding 1 components to feature { mindweave-festive Feature }.
+Done!
+
+Reading custom Feature XML...
+Done!
+
+Validating App Package...
+Done!
+
+Reading resources...
+Done!
+
+Reading Sharepoint Assets & Creating XML...
+Done!
+
+Writing solution XML to /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug...
+Cleaned /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/AppManifest.xml
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/_rels/AppManifest.xml.rels
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/_rels/.rels
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/[Content_Types].xml
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/feature_d1a46899-2b7a-45ee-bd28-a9965a2d6f17.xml
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/_rels/feature_d1a46899-2b7a-45ee-bd28-a9965a2d6f17.xml.rels
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/feature_d1a46899-2b7a-45ee-bd28-a9965a2d6f17.xml.config.xml
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/d1a46899-2b7a-45ee-bd28-a9965a2d6f17/CopilotComponent_00768acb-1178-414d-b716-72feab48c24f.xml
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/ClientSideAssets.xml
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/_rels/ClientSideAssets.xml.rels
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/ClientSideAssets.xml.config.xml
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/ClientSideAssets/christmas-jumper-designer-copilot-component_ac269fcef88084d739f6.js
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/ClientSideAssets/christmas-jumper-designer-copilot-component_ac269fcef88084d739f6.js.LICENSE.txt
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/mindweave-festive/sharepoint/solution/debug/ClientSideAssets/mindweave-festive.zip
+Done!
+
+ALL DONE!
+
+ ---- package-solution finished (0.130s) ---- 
+-------------------- Finished (0.131s) --------------------
+Production package audited: 70709 bytes; 1 embedded JS files; generated plugin and icons verified.
