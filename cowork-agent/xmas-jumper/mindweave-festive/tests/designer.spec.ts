@@ -4,6 +4,7 @@ import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 
 const url = pathToFileURL(path.resolve('preview/index.html')).href;
+const section = (page: Page, name: string): Locator => page.locator('summary').filter({ hasText: name });
 const frames = async (viewer: Locator): Promise<number> => Number(await viewer.getAttribute('data-frames'));
 const rendered = async (viewer: Locator): Promise<void> => { await expect.poll(() => frames(viewer)).toBeGreaterThan(0); };
 const repaints = async (viewer: Locator, change: () => Promise<unknown>): Promise<void> => {
@@ -37,6 +38,7 @@ test('the designer opens in 3D and colours, wording, placement, patterns, artwor
 
   await repaints(viewer, () => page.getByRole('button', { name: 'Ice blue', exact: true }).click());
   await expect(viewer).toHaveAttribute('data-colour', '#9BD8EE');
+  await section(page, 'Make it personal').click();
   await repaints(viewer, () => page.getByLabel('Text on your jumper', { exact: true }).fill('Let it snow'));
   await expect(viewer).toHaveAttribute('data-text', 'Let it snow');
   await page.getByLabel('Trim colour', { exact: true }).fill('#176247');
@@ -70,6 +72,7 @@ test('the designer opens in 3D and colours, wording, placement, patterns, artwor
   await page.getByRole('slider', { name: 'Sleeve angle', exact: true }).focus();
   await page.keyboard.press('Home');
   await expect(viewer).toHaveAttribute('data-arm-angle', '20');
+  await section(page, 'Choose your artwork').click();
   await page.getByRole('switch', { name: 'Hanging baubles' }).uncheck();
   await expect(viewer).toHaveAttribute('data-baubles', 'false');
   for (const [name, motif] of [['Arcade chomper', 'chomper'], ['Snowflake', 'snowflake'], ['Microsoft 365 Copilot', 'copilot']]) {
@@ -189,6 +192,7 @@ test('without WebGL the designer explains and keeps editing available', async ({
   await expect(page.getByTestId('jumper-3d')).toHaveCount(0);
   await expect(page.getByRole('group', { name: '3D view controls' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Download design' })).toBeDisabled();
+  await section(page, 'Make it personal').click();
   await page.getByLabel('Text on your jumper', { exact: true }).fill('Still editable');
   await expect(page.locator('#context')).toContainText('Still editable');
 });
@@ -197,6 +201,7 @@ test('local image appears, exports, removes cleanly and rejects invalid files', 
   await page.goto(`${url}?scoutTheme=light`);
   const viewer = page.getByTestId('jumper-3d');
   await rendered(viewer);
+  await section(page, 'Choose your artwork').click();
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=', 'base64');
   await repaints(viewer, () => page.getByLabel('Your own image', { exact: true }).setInputFiles({ name: 'personal.png', mimeType: 'image/png', buffer: png }));
   await expect(viewer).toHaveAttribute('data-motif', 'custom');
@@ -234,6 +239,7 @@ for (const theme of ['light', 'dark']) {
 test('keyboard access and enlarged text keep controls usable', async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 900 });
   await page.goto(`${url}?scoutTheme=light`);
+  await section(page, 'Make it personal').click();
   await page.getByLabel('Text on your jumper', { exact: true }).focus();
   await page.keyboard.type('Keyboard');
   await expect(page.getByTestId('jumper-3d')).toHaveAttribute('data-text', /Keyboard/);
@@ -242,4 +248,33 @@ test('keyboard access and enlarged text keep controls usable', async ({ page }) 
   await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: 'evidence/designer-zoom-200.png', fullPage: true });
+});
+
+test('design sections expand independently and retain edits when collapsed', async ({ page }) => {
+  await page.goto(`${url}?scoutTheme=light`);
+  const colours = section(page, 'Choose your colours');
+  const personal = section(page, 'Make it personal');
+  const artwork = section(page, 'Choose your artwork');
+  await expect(colours.locator('..')).toHaveAttribute('open', '');
+  await expect(personal.locator('..')).not.toHaveAttribute('open');
+  await expect(artwork.locator('..')).not.toHaveAttribute('open');
+  await expect(page.getByLabel('Text on your jumper', { exact: true })).not.toBeVisible();
+  await expect(page.getByLabel('Your own image', { exact: true })).not.toBeVisible();
+
+  await personal.focus();
+  await page.keyboard.press('Enter');
+  await page.getByLabel('Text on your jumper', { exact: true }).fill('Happy holidays');
+  await artwork.click();
+  await expect(colours.locator('..')).toHaveAttribute('open', '');
+  await expect(personal.locator('..')).toHaveAttribute('open', '');
+  await expect(page.getByLabel('Your own image', { exact: true })).toBeVisible();
+  await personal.click();
+  await expect(page.getByLabel('Text on your jumper', { exact: true })).not.toBeVisible();
+  await personal.click();
+  await expect(page.getByLabel('Text on your jumper', { exact: true })).toHaveValue('Happy holidays');
+  await colours.focus();
+  await page.keyboard.press('Space');
+  await expect(colours.locator('..')).not.toHaveAttribute('open');
+  await page.getByLabel('Text on your jumper', { exact: true }).fill('Still open');
+  await expect(colours.locator('..')).not.toHaveAttribute('open');
 });

@@ -103,8 +103,10 @@ const useStyles = makeStyles({
     borderRadius: '16px', border: `1px solid ${tokens.colorNeutralStroke2}`,
     backgroundColor: tokens.colorNeutralBackground1, boxShadow: tokens.shadow2, minWidth: 0
   },
-  section: { padding: '20px 24px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, display: 'flex', flexDirection: 'column', gap: '16px' },
-  sectionLabel: { fontSize: '13px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px', margin: 0 },
+  section: { padding: '20px 24px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}` },
+  sectionToggle: { cursor: 'pointer' },
+  sectionLabel: { fontSize: '13px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', margin: 0 },
+  sectionContent: { display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' },
   number: {
     display: 'inline-grid', placeItems: 'center', width: '26px', height: '26px', borderRadius: '50%', fontSize: '11px', fontWeight: 800,
     color: christmasPalette.snow, backgroundColor: tokens.colorBrandBackground, boxShadow: `inset -3px -3px 6px rgba(0, 0, 0, 0.25)`
@@ -319,8 +321,9 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
         </section>
         <section className={styles.controls} aria-label="Design controls">
           <div className={styles.candy} aria-hidden="true" />
-          <div className={styles.section}>
-            <h2 className={styles.sectionLabel}><span className={styles.number}>01</span> Choose your colours</h2>
+          <details className={styles.section} open>
+            <summary className={styles.sectionToggle}><h2 className={styles.sectionLabel}><span className={styles.number}>01</span> Choose your colours</h2></summary>
+            <div className={styles.sectionContent}>
             <Field label={`Fabric · ${colourName(design.colour)}`}>
               <div className={styles.swatches}>
                 {garmentColours.map(colour => <Button key={colour.value} className={`${styles.swatch} ${design.colour === colour.value ? styles.selected : ''}`} style={{ backgroundColor: colour.value }} aria-label={colour.name} aria-pressed={design.colour === colour.value} onClick={() => change({ colour: colour.value })}>
@@ -343,9 +346,11 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
             <Field label={`Sleeve angle · ${design.armAngle}°`} hint="Patterns and sleeve lettering follow the arm angle">
               <Slider aria-label="Sleeve angle" min={20} max={75} value={design.armAngle} onChange={(_, data) => change({ armAngle: data.value })} />
             </Field>
-          </div>
-          <div className={styles.section}>
-            <h2 className={styles.sectionLabel}><span className={mergeClasses(styles.number, styles.numberGreen)}>02</span> Make it personal</h2>
+            </div>
+          </details>
+          <details className={styles.section}>
+            <summary className={styles.sectionToggle}><h2 className={styles.sectionLabel}><span className={mergeClasses(styles.number, styles.numberGreen)}>02</span> Make it personal</h2></summary>
+            <div className={styles.sectionContent}>
             <Field label="Text on your jumper" hint={`${design.text.length}/40 characters · Leave empty for no lettering`}>
               <Input value={design.text} maxLength={40} placeholder="Your festive message" onChange={(_, data) => change({ text: data.value })} />
             </Field>
@@ -371,9 +376,11 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
               <Slider aria-label="Text height" min={-100} max={100} step={5} value={design.textOffset} onChange={(_, data) => change({ textOffset: data.value })} />
             </Field>}
             {lowContrast && <div className={styles.warning} role="status">Low lettering contrast. Try a darker text colour on light fabric, or cream on dark fabric.</div>}
-          </div>
-          <div className={styles.section}>
-            <h2 className={styles.sectionLabel}><span className={mergeClasses(styles.number, styles.numberGold)}>03</span> Choose your artwork</h2>
+            </div>
+          </details>
+          <details className={styles.section}>
+            <summary className={styles.sectionToggle}><h2 className={styles.sectionLabel}><span className={mergeClasses(styles.number, styles.numberGold)}>03</span> Choose your artwork</h2></summary>
+            <div className={styles.sectionContent}>
             <div role="group" aria-label="Artwork" className={styles.tiles}>
               {motifs.filter(motif => motif !== 'custom' || design.image).map(motif => (
                 <Button key={motif} className={`${styles.tile} ${design.motif === motif ? styles.selected : ''}`} aria-pressed={design.motif === motif} onClick={() => change({ motif })}>
@@ -399,8 +406,9 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
             </Field>
             {loadingImage && <p className={styles.hint} role="status">Preparing your image…</p>}
             {design.image && <Button onClick={() => { upload.current?.abort(); setLoadingImage(false); change({ image: undefined }); setStatus('Your image was removed.'); }}>Remove your image</Button>}
-            {error && <p className={styles.alert} role="alert">{error}</p>}
-          </div>
+            </div>
+          </details>
+          {error && <p className={styles.alert} role="alert">{error}</p>}
           <div className={styles.actions}>
             <Button icon={<ArrowReset24Regular />} onClick={() => { upload.current?.abort(); setLoadingImage(false); setError(''); props.service.reset(); setStatus('Design reset to the starting brief.'); }}>Reset design</Button>
             <Button icon={<Chat24Regular />} disabled={busy} onClick={() => { runAction(() => props.onFollowUp(describeDesign(props.service.getSnapshot())), 'Design sent to Copilot for discussion.').catch(() => undefined); }}>Discuss with Copilot</Button>
