@@ -38,8 +38,8 @@ describe('Christmas jumper design', () => {
     expect(describeDesign(first.getSnapshot())).not.toContain('private.png');
     first.update({ image: undefined });
     expect(first.getSnapshot().motif).toBe('reindeer');
-    first.update({ motif: 'custom', armAngle: 5, textSize: 99 });
-    expect(first.getSnapshot()).toMatchObject({ motif: 'reindeer', armAngle: 20, textSize: 32 });
+    first.update({ motif: 'custom', armAngle: 5, textSize: 99, textOffset: 250, imageOffset: -250 });
+    expect(first.getSnapshot()).toMatchObject({ motif: 'reindeer', armAngle: 20, textSize: 32, textOffset: 100, imageOffset: -100 });
     first.reset();
     expect(first.getSnapshot()).toMatchObject({ colour: '#176247', text: 'Original' });
     expect(first.getSnapshot().image).toBeUndefined();

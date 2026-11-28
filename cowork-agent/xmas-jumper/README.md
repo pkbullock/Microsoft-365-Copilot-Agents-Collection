@@ -9,9 +9,9 @@ One independently routed component, `ChristmasJumperDesigner`, opens a compact i
 The knitted jumper is the signature visual, shown as a rotatable three.js 3D model. You can:
 
 - edit the fabric, trim and pattern-accent colours;
-- add wording, choosing its placement (chest, centre, hem, back or a sleeve) and wrapping (single, wrapped, arched or all the way around);
+- add wording, choosing its placement (chest, centre, hem, back or a sleeve), wrapping (single, wrapped, arched or all the way around) and height;
 - choose a pattern that runs around the body and follows the sleeve angle;
-- pick artwork: reindeer, an arcade chomper, a snowflake, the Microsoft 365 Copilot logo, or a local image;
+- pick artwork: reindeer, an arcade chomper, a snowflake, the Microsoft 365 Copilot logo, or a local image, and nudge it higher or lower;
 - add baubles.
 
 Reset the draft or download the design. Nothing is ordered or uploaded to a service.

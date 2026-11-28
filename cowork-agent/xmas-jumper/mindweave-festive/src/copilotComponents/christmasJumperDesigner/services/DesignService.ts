@@ -74,10 +74,14 @@ export interface JumperDesign {
   readonly textSize: number;
   readonly textPlacement: TextPlacement;
   readonly textWrap: TextWrap;
+  /** Vertical nudge from the placement's default spot: -100 (lower) to 100 (higher). */
+  readonly textOffset: number;
   readonly baubles: boolean;
   readonly motif: Motif;
   readonly motifPlacement: MotifPlacement;
   readonly imageSize: number;
+  /** Vertical nudge from the placement's default spot: -100 (lower) to 100 (higher). */
+  readonly imageOffset: number;
   readonly pattern: Pattern;
   readonly armAngle: number;
   readonly image?: FrontImage;
@@ -131,10 +135,12 @@ export function normaliseInputs(inputs: IChristmasJumperDesignerCopilotComponent
     textSize: 24,
     textPlacement: pick(textPlacements, inputs.textPlacement, 'chest'),
     textWrap: pick(textWraps, inputs.textWrap, 'single'),
+    textOffset: 0,
     baubles: inputs.baubles ?? true,
     motif: pick(motifs.filter(item => item !== 'custom'), inputs.motif, 'reindeer'),
     motifPlacement: 'front',
     imageSize: 100,
+    imageOffset: 0,
     pattern: pick(patterns, inputs.pattern, 'fair-isle'),
     armAngle: 55
   };
@@ -173,9 +179,11 @@ export class MockDesignService implements IDesignService {
       textSize: clamp(next.textSize, 14, 32, previous.textSize),
       textPlacement: pick(textPlacements, next.textPlacement, previous.textPlacement),
       textWrap: pick(textWraps, next.textWrap, previous.textWrap),
+      textOffset: clamp(next.textOffset, -100, 100, previous.textOffset),
       motif: motif === 'custom' && !next.image ? this._initial.motif : motif,
       motifPlacement: pick(motifPlacements, next.motifPlacement, previous.motifPlacement),
       imageSize: clamp(next.imageSize, 60, 140, previous.imageSize),
+      imageOffset: clamp(next.imageOffset, -100, 100, previous.imageOffset),
       pattern: pick(patterns, next.pattern, previous.pattern),
       armAngle: clamp(next.armAngle, 20, 75, previous.armAngle)
     });
@@ -192,6 +200,10 @@ export class MockDesignService implements IDesignService {
   }
 }
 
+export function offsetLabel(offset: number): string {
+  return offset === 0 ? 'default height' : `${Math.abs(offset)}% ${offset > 0 ? 'higher' : 'lower'}`;
+}
+
 export function describeDesign(design: JumperDesign): string {
   const motif = design.motif === 'custom'
     ? `local front image (image pixels and filename are not shared)`
@@ -199,8 +211,8 @@ export function describeDesign(design: JumperDesign): string {
   return `${colourName(design.colour)} fabric; ${colourName(design.trimColour)} trim; ` +
     `${design.pattern} pattern on body and sleeves with ${colourName(design.accentColour)} accents; ` +
     `wording ${JSON.stringify(design.text || '(none)')} in ${colourName(design.textColour)} at ${design.textSize}px, ` +
-    `${wrapLabels[design.textWrap].toLowerCase()}, ${placementLabels[design.textPlacement].toLowerCase()}; ` +
-    `artwork ${motif}${design.motif === 'none' ? '' : ` at ${motifPlacementLabels[design.motifPlacement].toLowerCase()}, size ${design.imageSize}%`}; ` +
+    `${wrapLabels[design.textWrap].toLowerCase()}, ${placementLabels[design.textPlacement].toLowerCase()}${design.textOffset ? ` (${offsetLabel(design.textOffset)})` : ''}; ` +
+    `artwork ${motif}${design.motif === 'none' ? '' : ` at ${motifPlacementLabels[design.motifPlacement].toLowerCase()}, size ${design.imageSize}%${design.imageOffset ? `, ${offsetLabel(design.imageOffset)}` : ''}`}; ` +
     `baubles ${design.baubles ? 'on' : 'off'}; sleeves angled ${design.armAngle}°; 3D rotatable view.`;
 }
 

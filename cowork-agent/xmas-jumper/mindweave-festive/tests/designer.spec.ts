@@ -46,6 +46,15 @@ test('the designer opens in 3D and colours, wording, placement, patterns, artwor
   await page.getByRole('slider', { name: 'Lettering size', exact: true }).focus();
   await page.keyboard.press('End');
   await expect(viewer).toHaveAttribute('data-text-size', '32');
+  await expect(viewer).toHaveAttribute('data-text-offset', '0');
+  await repaints(viewer, async () => {
+    await page.getByRole('slider', { name: 'Text height', exact: true }).focus();
+    await page.keyboard.press('PageUp');
+  });
+  await expect(viewer).not.toHaveAttribute('data-text-offset', '0');
+  await page.keyboard.press('End');
+  await expect(viewer).toHaveAttribute('data-text-offset', '100');
+  await expect(page.getByText('Text height · 100% higher')).toBeVisible();
   await page.getByLabel('Text wrapping').selectOption('arch');
   await expect(viewer).toHaveAttribute('data-text-wrap', 'arch');
   await page.getByLabel('Text placement').selectOption('back');
@@ -68,6 +77,11 @@ test('the designer opens in 3D and colours, wording, placement, patterns, artwor
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(viewer).toHaveAttribute('data-motif', motif);
   }
+  await repaints(viewer, async () => {
+    await page.getByRole('slider', { name: 'Artwork height', exact: true }).focus();
+    await page.keyboard.press('Home');
+  });
+  await expect(viewer).toHaveAttribute('data-image-offset', '-100');
   await page.getByLabel('Artwork placement').selectOption('back');
   await expect(viewer).toHaveAttribute('data-motif-placement', 'back');
   await expect(viewer).toHaveAttribute('data-yaw', '180');

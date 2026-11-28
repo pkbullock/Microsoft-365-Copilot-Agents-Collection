@@ -9,7 +9,7 @@ import {
 import { createDOMRenderer, RendererProvider } from '@griffel/react';
 import type { IChristmasJumperDesignerProps } from './IChristmasJumperDesignerProps';
 import {
-  colourName, describeDesign, garmentColours, motifLabels, motifPlacementLabels, motifPlacements, motifs, patterns, placementLabels,
+  colourName, describeDesign, garmentColours, motifLabels, motifPlacementLabels, motifPlacements, motifs, offsetLabel, patterns, placementLabels,
   textContrast, textPlacements, textWraps, wrapLabels, type JumperDesign
 } from '../services/DesignService';
 import { buildPanels, motifThumbnail } from '../services/JumperArtwork';
@@ -367,6 +367,9 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
                 </Select>
               </Field>
             </div>
+            {design.text && <Field label={`Text height · ${offsetLabel(design.textOffset)}`} hint={design.textPlacement.endsWith('sleeve') ? 'Middle is the default spot · Higher moves towards the shoulder' : 'Middle is the default spot · Stays between the collar and hem'}>
+              <Slider aria-label="Text height" min={-100} max={100} step={5} value={design.textOffset} onChange={(_, data) => change({ textOffset: data.value })} />
+            </Field>}
             {lowContrast && <div className={styles.warning} role="status">Low lettering contrast. Try a darker text colour on light fabric, or cream on dark fabric.</div>}
           </div>
           <div className={styles.section}>
@@ -387,6 +390,9 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
               </Field>
               <Field label={`Artwork size · ${design.imageSize}%`}><Slider aria-label="Artwork size" min={60} max={140} value={design.imageSize} onChange={(_, data) => change({ imageSize: data.value })} /></Field>
             </div>}
+            {design.motif !== 'none' && <Field label={`Artwork height · ${offsetLabel(design.imageOffset)}`} hint="Middle is the default spot · Stays between the collar and hem">
+              <Slider aria-label="Artwork height" min={-100} max={100} step={5} value={design.imageOffset} onChange={(_, data) => change({ imageOffset: data.value })} />
+            </Field>}
             <Switch label="Hanging baubles" checked={design.baubles} onChange={(_, data) => change({ baubles: data.checked })} />
             <Field label={<span><ImageAdd24Regular /> Your own image</span>} hint="PNG, JPEG or WebP · Up to 2 MB · Kept on this device">
               <input ref={fileInput} className={styles.file} type="file" accept="image/png,image/jpeg,image/webp" aria-label="Your own image" onChange={event => { handleFile(event.target.files?.[0]).catch(() => undefined); }} />

@@ -151,6 +151,25 @@ export function layoutText(text: string, requested: number, maxWidth: number, wr
   return { size: Math.min(requested, maxWidth / textWidth(trimmed, 1)), items: [{ text: trimmed, x: 0, y: 0, rotate: 0 }] };
 }
 
+/** Half the extent of the wording across (or, rotated on a sleeve, along) its baseline. */
+function textHalfHeight(design: JumperDesign, maxWidth: number, bandWidth: number, maxHeight: number): number {
+  const layout = layoutText(design.text, design.textSize * TEXT_SCALE, maxWidth, design.textWrap, bandWidth, maxHeight);
+  const lines = design.textWrap === 'around' ? 1 : layout.items.length;
+  return (lines * layout.size * 1.1) / 2 + (design.textWrap === 'arch' ? layout.size * 0.6 : 0);
+}
+
+/** Applies a -100..100 vertical nudge (positive is higher) and keeps the item inside [top, bottom]. */
+export function nudge(y: number, offset: number, travel: number, half: number, top: number, bottom: number): number {
+  const min = top + half;
+  const max = bottom - half;
+  const target = y - offset / 100 * travel;
+  return min > max ? (top + bottom) / 2 : Math.max(min, Math.min(max, target));
+}
+
+// Usable body area between the collar and the ribbed hem, and along the sleeve between shoulder and cuff.
+export const BODY_AREA = { top: 150, bottom: 1160, travel: 420 } as const;
+export const SLEEVE_AREA = { top: 70, bottom: 685, travel: 260 } as const;
+
 function textGroup(design: JumperDesign, x: number, y: number, maxWidth: number, bandWidth: number, rotate: number, maxHeight: number): GroupPrim {
   const layout = layoutText(design.text, design.textSize * TEXT_SCALE, maxWidth, design.textWrap, bandWidth, maxHeight);
   const outline = mixColour(design.textColour, design.textColour === design.colour ? '#FFFFFF' : '#000000', 0.45);
@@ -454,13 +473,16 @@ export function buildBody(design: JumperDesign): Prim[] {
   }
   const placements = { front: { x: FX, y: 730, base: 380 }, badge: { x: FX + 270, y: 470, base: 150 }, back: { x: 0, y: 720, base: 380 } };
   const spot = placements[design.motifPlacement];
-  const motif = motifPrim(design, spot.x, spot.y, spot.base);
+  const motifHalf = spot.base * design.imageSize / 100 * (design.motif === 'chomper' ? 0.45 : 0.5);
+  const motifY = nudge(spot.y, design.imageOffset, BODY_AREA.travel, motifHalf, BODY_AREA.top, BODY_AREA.bottom);
+  const motif = motifPrim(design, spot.x, motifY, spot.base);
   if (motif) prims.push(motif);
   if (motif && design.motifPlacement === 'back') prims.push({ kind: 'group', x: W, children: [motif] });
   const textSpots = { chest: { x: FX, y: 440 }, centre: { x: FX, y: 720 }, hem: { x: FX, y: 950 }, back: { x: 0, y: 470 } } as const;
   if (design.text && design.textPlacement in textSpots) {
     const spotText = textSpots[design.textPlacement as keyof typeof textSpots];
-    const group = textGroup(design, spotText.x, spotText.y, 680, W, 0, 200);
+    const half = textHalfHeight(design, 680, W, 200);
+    const group = textGroup(design, spotText.x, nudge(spotText.y, design.textOffset, BODY_AREA.travel, half, BODY_AREA.top, BODY_AREA.bottom), 680, W, 0, 200);
     prims.push(group);
     if (design.textPlacement === 'back' && design.textWrap !== 'around') prims.push({ kind: 'group', x: W, children: [{ ...group, testId: undefined }] });
   }
@@ -476,7 +498,11 @@ export function buildSleeve(design: JumperDesign, side: 'left' | 'right'): Prim[
   prims.push(...ribs(0, W, 690, H - 690, trim, `${side}-cuff`));
   if (design.text && design.textPlacement === `${side}-sleeve`) {
     const sleeveDesign = design.textWrap === 'arch' ? { ...design, textWrap: 'single' as const } : design;
-    prims.push(textGroup(sleeveDesign, SX, 380, 540, W, side === 'right' ? 90 : -90, 300));
+    const layout = layoutText(sleeveDesign.text, sleeveDesign.textSize * TEXT_SCALE, 540, sleeveDesign.textWrap, W, 300);
+    // Sleeve wording runs along the arm, so its length (not its line height) limits how far it can move.
+    const half = sleeveDesign.textWrap === 'around' ? layout.size * 0.55 : Math.max(...layout.items.map(item => textWidth(item.text, layout.size))) / 2;
+    const y = nudge(380, design.textOffset, SLEEVE_AREA.travel, half, SLEEVE_AREA.top, SLEEVE_AREA.bottom);
+    prims.push(textGroup(sleeveDesign, SX, y, 540, W, side === 'right' ? 90 : -90, 300));
   }
   return prims;
 }

@@ -1,5 +1,5 @@
 import { normaliseInputs } from './DesignService';
-import { BODY, SLEEVE, buildPanels, layoutText, textWidth, type Prim } from './JumperArtwork';
+import { BODY, BODY_AREA, SLEEVE, SLEEVE_AREA, buildPanels, layoutText, textWidth, type Prim } from './JumperArtwork';
 
 type Group = Extract<Prim, { kind: 'group' }>;
 const find = (prims: Prim[], testId: string): Group[] => prims.reduce<Group[]>((found, prim) => prim.kind !== 'group'
@@ -40,5 +40,21 @@ describe('Knitted artwork layout', () => {
     const seamCopies = body.filter((prim): prim is Group => prim.kind === 'group' && prim.x === BODY.width);
     expect(seamCopies).toHaveLength(2);
     expect(find(body, 'jumper-text')).toHaveLength(1);
+  });
+
+  it('moves wording and artwork vertically from their default spot but keeps them on the garment', () => {
+    const base = normaliseInputs({ text: 'Jolly', motif: 'snowflake' });
+    const y = (design: typeof base, testId: string, panel: 'body' | 'right' = 'body'): number => find(buildPanels(design)[panel], testId)[0].y as number;
+    const textY = y(base, 'jumper-text');
+    expect(y({ ...base, textOffset: 20 }, 'jumper-text')).toBeLessThan(textY);
+    expect(y({ ...base, textOffset: 100 }, 'jumper-text')).toBeGreaterThan(BODY_AREA.top);
+    const raised = find(buildPanels({ ...base, imageOffset: 100 }).body, 'snowflake-motif')[0];
+    const lowered = find(buildPanels({ ...base, imageOffset: -100 }).body, 'snowflake-motif')[0];
+    const path = (group: Group): string => (group.children[0] as { d: string }).d;
+    expect(path(raised)).not.toEqual(path(lowered));
+    const sleeve = { ...base, textPlacement: 'right-sleeve' as const, textOffset: 100 };
+    const sleeveY = y(sleeve, 'jumper-text', 'right');
+    expect(sleeveY).toBeLessThan(380);
+    expect(sleeveY).toBeGreaterThanOrEqual(SLEEVE_AREA.top);
   });
 });

@@ -81,12 +81,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11258,
+                  "duration": 12425,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:01:49.550Z",
+                  "startTime": "2026-11-27T20:27:58.491Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -115,12 +115,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2364,
+                  "duration": 2363,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:01.227Z",
+                  "startTime": "2026-11-27T20:28:11.527Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -130,7 +130,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-bb186216e9a485c5949c",
           "file": "designer.spec.ts",
-          "line": 115,
+          "line": 129,
           "column": 5
         },
         {
@@ -149,12 +149,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 472,
+                  "duration": 470,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:03.595Z",
+                  "startTime": "2026-11-27T20:28:13.895Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -164,7 +164,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-0d30662a2545fcbf79a6",
           "file": "designer.spec.ts",
-          "line": 166,
+          "line": 180,
           "column": 5
         },
         {
@@ -183,12 +183,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1708,
+                  "duration": 1691,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:04.071Z",
+                  "startTime": "2026-11-27T20:28:14.369Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -198,7 +198,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-ac96682be9d2a544a3eb",
           "file": "designer.spec.ts",
-          "line": 182,
+          "line": 196,
           "column": 5
         },
         {
@@ -217,12 +217,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 930,
+                  "duration": 932,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:05.783Z",
+                  "startTime": "2026-11-27T20:28:16.064Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -232,7 +232,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-a0604a3f4415994dc916",
           "file": "designer.spec.ts",
-          "line": 205,
+          "line": 219,
           "column": 9
         },
         {
@@ -251,12 +251,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 976,
+                  "duration": 982,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:06.717Z",
+                  "startTime": "2026-11-27T20:28:17.000Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -266,7 +266,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-29bd4237efa521d1aa2a",
           "file": "designer.spec.ts",
-          "line": 205,
+          "line": 219,
           "column": 9
         },
         {
@@ -285,12 +285,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1118,
+                  "duration": 1106,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:07.697Z",
+                  "startTime": "2026-11-27T20:28:17.985Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -300,7 +300,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-db75602bb463665d06b1",
           "file": "designer.spec.ts",
-          "line": 205,
+          "line": 219,
           "column": 9
         },
         {
@@ -319,12 +319,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 917,
+                  "duration": 921,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:08.818Z",
+                  "startTime": "2026-11-27T20:28:19.095Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -334,7 +334,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-9eebeba3ccd295580bce",
           "file": "designer.spec.ts",
-          "line": 205,
+          "line": 219,
           "column": 9
         },
         {
@@ -353,12 +353,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 978,
+                  "duration": 969,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:09.739Z",
+                  "startTime": "2026-11-27T20:28:20.020Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -368,7 +368,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-9207f0b39ded7685de3f",
           "file": "designer.spec.ts",
-          "line": 205,
+          "line": 219,
           "column": 9
         },
         {
@@ -387,12 +387,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1102,
+                  "duration": 1109,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:10.721Z",
+                  "startTime": "2026-11-27T20:28:20.996Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -402,7 +402,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-a91f3df73b0e9ea5a58f",
           "file": "designer.spec.ts",
-          "line": 205,
+          "line": 219,
           "column": 9
         },
         {
@@ -421,12 +421,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2260,
+                  "duration": 2261,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-27T19:02:11.827Z",
+                  "startTime": "2026-11-27T20:28:22.109Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -436,7 +436,7 @@
           ],
           "id": "6d905bbcf0c658e36a11-ac363d749647d1752f8a",
           "file": "designer.spec.ts",
-          "line": 220,
+          "line": 234,
           "column": 5
         }
       ]
@@ -444,8 +444,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-27T19:01:49.158Z",
-    "duration": 24966.842999999997,
+    "startTime": "2026-11-27T20:27:58.018Z",
+    "duration": 26397.595,
     "expected": 11,
     "skipped": 0,
     "unexpected": 0,
