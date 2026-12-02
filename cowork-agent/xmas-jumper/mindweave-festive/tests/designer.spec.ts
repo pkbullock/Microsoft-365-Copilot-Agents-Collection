@@ -69,9 +69,8 @@ test('the designer opens in 3D and colours, wording, placement, patterns, artwor
   await expect(viewer).toHaveAttribute('data-yaw', '0');
   await repaints(viewer, () => page.getByLabel('Knitted pattern').selectOption('snowflakes'));
   await expect(viewer).toHaveAttribute('data-pattern', 'snowflakes');
-  await page.getByRole('slider', { name: 'Sleeve angle', exact: true }).focus();
-  await page.keyboard.press('Home');
-  await expect(viewer).toHaveAttribute('data-arm-angle', '20');
+  await expect(page.getByRole('slider', { name: 'Sleeve angle', exact: true })).toHaveCount(0);
+  await expect(viewer).toHaveAttribute('data-arm-angle', '55');
   await section(page, 'Choose your artwork').click();
   await page.getByRole('switch', { name: 'Hanging baubles' }).uncheck();
   await expect(viewer).toHaveAttribute('data-baubles', 'false');
@@ -129,7 +128,7 @@ test('the designer opens in 3D and colours, wording, placement, patterns, artwor
   expect(network).toEqual([]);
 });
 
-test('3D grab handles turn and tilt the jumper by mouse and keyboard, with connected sleeves at any angle', async ({ page }) => {
+test('3D grab handles turn and tilt the jumper by mouse and keyboard', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`${url}?scoutTheme=dark`);
@@ -170,12 +169,7 @@ test('3D grab handles turn and tilt the jumper by mouse and keyboard, with conne
   await page.keyboard.press('ArrowDown');
   await expect(viewer).not.toHaveAttribute('data-pitch', rest!);
 
-  for (const key of ['Home', 'End']) {
-    const before = Number(await viewer.getAttribute('data-frames'));
-    await page.getByRole('slider', { name: 'Sleeve angle' }).focus();
-    await page.keyboard.press(key);
-    await expect.poll(async () => Number(await viewer.getAttribute('data-frames'))).toBeGreaterThan(before);
-  }
+  await expect(viewer).toHaveAttribute('data-arm-angle', '55');
   await viewer.screenshot({ path: 'evidence/designer-3d-handles.png' });
   expect(errors).toEqual([]);
 });

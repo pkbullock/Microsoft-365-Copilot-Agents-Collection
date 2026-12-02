@@ -7,7 +7,7 @@ One SPFx Copilot UX Component generated with SharePoint Yeoman `1.24.0-rc.0`. Th
 - **3D view as standard.** The designer always opens in 3D. It uses [three.js](https://threejs.org/) (MIT, `three@0.187.0`) to show a knitted torso, tapered sleeves that curve out of the armholes into the body, and a ribbed collar. Rotate it by grabbing the jumper with the mouse, by dragging the turntable handle (turn) or the side handle (tilt), with the keyboard (arrow keys, Home = front, End = back; both handles are focusable sliders), with buttons, or with spin.
 - **Wrap-around artwork.** `services/JumperArtwork.ts` describes the body and each sleeve as flat panels that wrap all the way around; the 3D view paints them as canvas textures with a stitch bump map. Choosing back placement for text or artwork turns the jumper to show its back.
 - **Christmas theme.** A night-sky header with twinkling string lights, falling snow and snowy hills; holly-red controls, evergreen and gold accents, a candy-cane stripe and bauble step numbers. Frosty light mode and midnight dark mode. Animations stop when reduced motion is requested.
-- **Patterns on the body and sleeves.** Dense fair isle (yoke, hem and cuff bands with seeded stitches and big snowflakes), all-over snowflakes, or plain knit, with a pattern accent colour. Sleeve bands run across the arm and follow the sleeve angle (20–75°). In 3D, patterns go all the way around.
+- **Patterns on the body and sleeves.** Dense fair isle (yoke, hem and cuff bands with seeded stitches and big snowflakes), all-over snowflakes, or plain knit, with a pattern accent colour. Sleeve bands follow the fixed 55° sleeve angle. In 3D, patterns go all the way around.
 - **Text.** Choose the colour, size, placement (across the chest, centre front, above the hem, on the back, or down either sleeve) and wrapping (single line, wrap onto up to three lines, arched, or all the way around). Wording on a sleeve runs along the arm; an arch on a sleeve becomes a single line. A **Text height** slider, starting in the middle at the default spot, moves the wording up or down (towards the shoulder on a sleeve).
 - **Artwork.** Built-in reindeer, an arcade chomper (Pac-Man style), an ornate snowflake, the Microsoft 365 Copilot logo, your own local image, or none. Artwork can sit centre front, as a chest badge or centre back, at 60–140% size. An **Artwork height** slider moves it up or down from its default spot. Both height sliders keep items between the collar and the ribbed hem so they can be separated without leaving the garment. Hanging baubles are optional.
 - Christmas red, ice blue and evergreen presets plus custom fabric and trim colours.
@@ -46,7 +46,7 @@ For authenticated developer review, replace `{tenantDomain}` in `config/serve.js
   - export contents, including the PNG signature and size and that edits change the image;
   - text placement and wrapping;
   - every built-in motif;
-  - sleeve angle;
+  - sleeve angle when the `sleeveAngle` feature flag is enabled in `src/copilotComponents/christmasJumperDesigner/featureFlags.ts` (disabled by default);
   - 3D turn and tilt grab handles by mouse and keyboard;
   - 3D rendering, rotation by pointer, buttons and keyboard;
   - the fallback when WebGL is unavailable;

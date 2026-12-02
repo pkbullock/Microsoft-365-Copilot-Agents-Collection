@@ -7,6 +7,7 @@ import {
   ArrowRotateClockwise24Regular, ArrowRotateCounterclockwise24Regular, Play24Regular, Pause24Regular
 } from '@fluentui/react-icons';
 import { createDOMRenderer, RendererProvider } from '@griffel/react';
+import { featureFlags } from '../featureFlags';
 import type { IChristmasJumperDesignerProps } from './IChristmasJumperDesignerProps';
 import {
   colourName, describeDesign, garmentColours, motifLabels, motifPlacementLabels, motifPlacements, motifs, offsetLabel, patterns, placementLabels,
@@ -343,9 +344,9 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
               </Field>
               <Field label="Pattern accent"><input className={styles.colorInput} type="color" value={design.accentColour} aria-label="Pattern accent colour" onChange={event => change({ accentColour: event.target.value })} /></Field>
             </div>
-            <Field label={`Sleeve angle · ${design.armAngle}°`} hint="Patterns and sleeve lettering follow the arm angle">
+            {featureFlags.sleeveAngle && <Field label={`Sleeve angle · ${design.armAngle}°`} hint="Patterns and sleeve lettering follow the arm angle">
               <Slider aria-label="Sleeve angle" min={20} max={75} value={design.armAngle} onChange={(_, data) => change({ armAngle: data.value })} />
-            </Field>
+            </Field>}
             </div>
           </details>
           <details className={styles.section}>
