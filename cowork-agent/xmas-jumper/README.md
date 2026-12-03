@@ -1,6 +1,6 @@
 # Ugly Christmas Jumper designer
 
-An offline SPFx Copilot UX Component for creating a festive jumper. Jingles the knitting elf suggests; you decide.
+A SPFx Copilot UX Component for creating a festive jumper, with optional OneDrive save/load. Jingles the knitting elf suggests; you decide.
 
 ## Approved brief
 
@@ -14,7 +14,7 @@ The knitted jumper is the signature visual, shown as a rotatable three.js 3D mod
 - pick artwork: reindeer, an arcade chomper, a snowflake, the Microsoft 365 Copilot logo, or a local image, and nudge it higher or lower;
 - add baubles.
 
-Reset the draft or download the design. Nothing is ordered or uploaded to a service.
+Reset the draft, download the design, or save named designs to your OneDrive. Saving explicitly uploads the settings and any uploaded artwork; nothing is ordered or saved automatically.
 
 The frame uses a Christmas theme: a night-sky header with twinkling string lights, falling snow and snowy hills, holly-red controls with evergreen and gold accents, a candy-cane stripe, frosty light mode and midnight dark mode, with Aptos/Segoe typography. It replaces the earlier Mindweave brand palette.
 
@@ -24,7 +24,7 @@ The frame uses a Christmas theme: a night-sky header with twinkling string light
 - Full screen: the same live garment alongside a wider editing panel, with design details and export.
 - Fabric presets: Christmas red, ice blue, evergreen; colours remain garment content, not interface accents.
 - Accessible labels, visible focus, non-colour selection indicators, reduced motion, dark mode and reflow at 360, 768 and 1280 pixels.
-- Session-local design, no runtime network calls; image selection accepts local PNG/JPEG/WebP files.
+- The working draft stays session-local until you choose Save. OneDrive access uses delegated `Files.ReadWrite.AppFolder`, not access to the rest of the user's drive. Image selection accepts local PNG/JPEG/WebP files.
 - 3D view: sleeves joined to the body; rotate by grabbing the jumper, dragging turn/tilt handles, keyboard or buttons, plus optional spin; when WebGL is unavailable the designer explains this and keeps editing available.
 - Export is a downloadable PNG of the current 3D angle, not a manufacturing specification.
 
@@ -59,4 +59,4 @@ npm run ship:mock
 open preview/index.html
 ```
 
-The preview is a single offline HTML file; Copilot bridge actions are simulated. See the project README for deployment and limitations.
+The preview is a single offline HTML file; Copilot bridge actions and saved designs are simulated. Preview saves last only until reload. See the project README for OneDrive permission approval, deployment and limitations.

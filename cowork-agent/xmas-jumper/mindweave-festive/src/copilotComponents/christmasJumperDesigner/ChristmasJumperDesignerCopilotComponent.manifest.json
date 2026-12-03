@@ -15,7 +15,7 @@
     {
       "name": "ChristmasJumperDesignerTool",
       "description": {
-        "default": "Use for interactively designing a Christmas jumper in 3D with fabric colours, wording placement and wrapping, knitted patterns, baubles, built-in artwork (reindeer, arcade chomper, snowflake, Microsoft 365 Copilot logo) and locally selected images. Do not use for ordering, pricing, fulfilment or unrelated clothing advice."
+        "default": "Use for interactively designing a Christmas jumper in 3D with fabric colours, wording placement and wrapping, knitted patterns, baubles, built-in artwork (reindeer, arcade chomper, snowflake, Microsoft 365 Copilot logo) and locally selected images. Users can explicitly save and load named designs in their OneDrive through the editor. Do not use for ordering, pricing, fulfilment or unrelated clothing advice."
       },
       "propertiesSchema": {
         "id": "$../../../lib/copilotComponents/christmasJumperDesigner/ChristmasJumperDesignerCopilotComponentProperties.js:default;"

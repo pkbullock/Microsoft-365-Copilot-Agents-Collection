@@ -27,6 +27,7 @@ function harness(inputs: IChristmasJumperDesignerCopilotComponentProperties = {}
   publish: jest.Mock;
   followUp: jest.Mock;
   expand: jest.Mock;
+  graphClient: jest.Mock;
   props: () => IChristmasJumperDesignerProps;
   unmount: () => jest.Mock;
 } {
@@ -35,16 +36,17 @@ function harness(inputs: IChristmasJumperDesignerCopilotComponentProperties = {}
   const publish = jest.fn().mockResolvedValue(undefined);
   const followUp = jest.fn().mockResolvedValue({});
   const expand = jest.fn().mockResolvedValue({ mode: 'fullscreen' });
+  const graphClient = jest.fn();
   const target = document.createElement('div');
   Object.defineProperties(component, {
     properties: { get: () => inputs },
     hostContext: { get: () => host },
-    context: { value: { domElement: target, pageContext: { user: { displayName: 'you' } }, copilotBridge: { updateModelContextAsync: publish, sendFollowUpMessageAsync: followUp } } },
+    context: { value: { domElement: target, pageContext: { user: { displayName: 'you' } }, msGraphClientFactory: { getClient: graphClient }, copilotBridge: { updateModelContextAsync: publish, sendFollowUpMessageAsync: followUp } } },
     requestDisplayModeAsync: { value: expand }
   });
   const root = (): { render: jest.Mock; unmount: jest.Mock } => (createRoot as jest.Mock).mock.results[(createRoot as jest.Mock).mock.results.length - 1].value;
   return {
-    component, host, publish, followUp, expand,
+    component, host, publish, followUp, expand, graphClient,
     setInputs: next => { inputs = next; },
     props: () => (root().render.mock.calls[root().render.mock.calls.length - 1][0] as ReactElement<IChristmasJumperDesignerProps>).props,
     unmount: () => root().unmount
@@ -58,12 +60,15 @@ describe('Copilot host lifecycle and bridge', () => {
     const test = harness({ colour: 'green' });
     test.component.show();
     const service = test.props().service;
+    const savedDesigns = test.props().savedDesigns;
     service.update({ text: 'Keep this edit' });
     test.host.theme = 'dark';
     test.host.displayMode = 'fullscreen';
     test.component.show();
     expect(createRoot).toHaveBeenCalledTimes(1);
     expect(test.props().service).toBe(service);
+    expect(test.props().savedDesigns).toBe(savedDesigns);
+    expect(test.graphClient).not.toHaveBeenCalled();
     expect(test.props().service.getSnapshot().text).toBe('Keep this edit');
     expect(test.props()).toMatchObject({ theme: 'dark', displayMode: 'fullscreen' });
     test.setInputs({ colour: 'ice blue', text: 'New brief' });

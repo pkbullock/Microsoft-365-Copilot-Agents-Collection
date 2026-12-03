@@ -18,6 +18,7 @@ import { readFrontImage } from '../services/LocalImage';
 import { christmasPalette, designerTheme } from './theme';
 import { ArtworkSvg } from './ArtworkSvg';
 import { Jumper3D, type Jumper3DHandle } from './Jumper3D';
+import { SavedDesignControls } from './SavedDesignControls';
 
 const patternLabels: Record<JumperDesign['pattern'], string> = { 'fair-isle': 'Fair isle', snowflakes: 'Snowflakes', plain: 'Plain knit' };
 
@@ -402,11 +403,18 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
               <Slider aria-label="Artwork height" min={-100} max={100} step={5} value={design.imageOffset} onChange={(_, data) => change({ imageOffset: data.value })} />
             </Field>}
             <Switch label="Hanging baubles" checked={design.baubles} onChange={(_, data) => change({ baubles: data.checked })} />
-            <Field label={<span><ImageAdd24Regular /> Your own image</span>} hint="PNG, JPEG or WebP · Up to 2 MB · Kept on this device">
+            <Field label={<span><ImageAdd24Regular /> Your own image</span>} hint="PNG, JPEG or WebP · Up to 2 MB · Uploaded to OneDrive only when you save">
               <input ref={fileInput} className={styles.file} type="file" accept="image/png,image/jpeg,image/webp" aria-label="Your own image" onChange={event => { handleFile(event.target.files?.[0]).catch(() => undefined); }} />
             </Field>
             {loadingImage && <p className={styles.hint} role="status">Preparing your image…</p>}
             {design.image && <Button onClick={() => { upload.current?.abort(); setLoadingImage(false); change({ image: undefined }); setStatus('Your image was removed.'); }}>Remove your image</Button>}
+            </div>
+          </details>
+          <details className={styles.section}>
+            <summary className={styles.sectionToggle}><h2 className={styles.sectionLabel}><span className={styles.number}>04</span> Save &amp; load designs</h2></summary>
+            <div className={styles.sectionContent}>
+              <SavedDesignControls service={props.service} savedDesigns={props.savedDesigns} preview={props.storagePreview} loadingImage={loadingImage}
+                onLoaded={() => { upload.current?.abort(); setLoadingImage(false); setError(''); showSide('front'); }} />
             </div>
           </details>
           {error && <p className={styles.alert} role="alert">{error}</p>}
@@ -416,7 +424,7 @@ function Designer(props: IChristmasJumperDesignerProps): React.ReactElement {
           </div>
         </section>
       </div>
-      <footer className={styles.footer}>Designed by {props.currentUser || 'you'} · A local illustration, not an order or manufacturing file. Uploaded artwork is never sent to Copilot. Downloads include your chosen artwork.</footer>
+      <footer className={styles.footer}>Designed by {props.currentUser || 'you'} · An illustration, not an order or manufacturing file. Uploaded artwork is never sent to Copilot. Saving a design uploads its settings and artwork to your OneDrive; downloads include your chosen artwork.</footer>
     </main>
   );
 }

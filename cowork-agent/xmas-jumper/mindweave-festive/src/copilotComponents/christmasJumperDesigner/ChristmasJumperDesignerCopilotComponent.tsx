@@ -4,6 +4,7 @@ import { BaseCopilotComponent, createCopilotTextContent } from '@microsoft/sp-co
 import ChristmasJumperDesigner from './components/ChristmasJumperDesigner';
 import type { IChristmasJumperDesignerCopilotComponentProperties } from './ChristmasJumperDesignerCopilotComponentProperties';
 import { MockDesignService, normaliseInputs } from './services/DesignService';
+import { OneDriveSavedDesigns } from './services/OneDriveSavedDesigns';
 
 export default class ChristmasJumperDesignerCopilotComponent extends BaseCopilotComponent<IChristmasJumperDesignerCopilotComponentProperties> {
   private _root: Root | undefined;
@@ -13,6 +14,7 @@ export default class ChristmasJumperDesignerCopilotComponent extends BaseCopilot
   private _lastContext = '';
   private _contextQueue: Promise<void> = Promise.resolve();
   private _disposed = false;
+  private readonly _savedDesigns = new OneDriveSavedDesigns(() => this.context.msGraphClientFactory.getClient('3'));
 
   private _publish = async (summary: string): Promise<void> => {
     const version = this._version;
@@ -50,6 +52,7 @@ export default class ChristmasJumperDesignerCopilotComponent extends BaseCopilot
     this._root.render(React.createElement(ChristmasJumperDesigner, {
       key: this._version,
       service: this._service,
+      savedDesigns: this._savedDesigns,
       theme: this.hostContext.theme,
       displayMode: this.hostContext.displayMode,
       canExpand: this.hostContext.availableDisplayModes?.includes('fullscreen') ?? false,

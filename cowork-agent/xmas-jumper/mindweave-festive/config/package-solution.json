@@ -3,9 +3,15 @@
   "solution": {
     "name": "mindweave-festive-client-side-solution",
     "id": "55466ca2-df2b-4cad-a6e9-b6ba8b41bedc",
-    "version": "1.0.0.0",
+    "version": "1.0.1.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Files.ReadWrite.AppFolder"
+      }
+    ],
     "developer": {
       "name": "Paul Bullock",
       "websiteUrl": "https://pkbullock.com/community-terms",
@@ -18,7 +24,7 @@
         "default": "Ugly Christmas Jumper designer"
       },
       "longDescription": {
-        "default": "An offline 3D festive jumper studio with custom colours, wording, patterns and artwork."
+        "default": "A 3D festive jumper studio with custom colours, wording, patterns, artwork and optional OneDrive saves."
       },
       "screenshotPaths": [],
       "videoUrl": "",

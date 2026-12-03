@@ -3,11 +3,12 @@
     "name": "mindweave-christmas-jumper-designer",
     "source": "pnp",
     "title": "Ugly Christmas Jumper designer",
-    "shortDescription": "An offline Copilot UX Component for designing a personalised Christmas jumper in 3D.",
+    "shortDescription": "A 3D Christmas jumper designer with named OneDrive saves and custom artwork.",
     "longDescription": [
       "Choose festive fabric, trim and pattern colours; add wording with placement and wrapping options; pick reindeer, arcade chomper, snowflake or Microsoft 365 Copilot artwork, or a local image.",
       "Patterns run around the body and follow the sleeve angle. A three.js 3D view rotates the same design all the way around.",
-      "A Christmas-themed inline editor (night-sky header, twinkling lights, falling snow) expands to an isolated full-screen studio and exports a PNG of the current 3D angle."
+      "A Christmas-themed inline editor (night-sky header, twinkling lights, falling snow) expands to an isolated full-screen studio and exports a PNG of the current 3D angle.",
+      "Explicitly save and load multiple named designs, including uploaded artwork, in the user's OneDrive app folder using delegated Files.ReadWrite.AppFolder permission."
     ],
     "products": [
       "SharePoint",

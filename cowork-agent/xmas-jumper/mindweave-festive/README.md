@@ -13,6 +13,7 @@ One SPFx Copilot UX Component generated with SharePoint Yeoman `1.24.0-rc.0`. Th
 - Christmas red, ice blue and evergreen presets plus custom fabric and trim colours.
 - Inline and full-screen views keep the same draft. Reset returns to the starting prompt.
 - Download exports a transparent PNG of the current 3D angle.
+- **Save & load designs.** A collapsed panel lets you save multiple named copies to your OneDrive, refresh the list, and load a design after confirming replacement of the current draft. All settings and the processed uploaded image are included. Every save creates a new file, even when the name matches. No automatic uploads or overwrites.
 
 Images are processed locally into raster PNG data. Accepted inputs: PNG, JPEG or WebP, at most 2 MB and 16 million pixels. An uploaded image is selected as the artwork; removing it returns to the prompt's artwork. The Copilot logo comes from `assets/m365-copilot---600.png` and is inlined once by `scripts/generate-media-catalog.mjs`. `npm run check` fails if `services/mediaCatalog.ts` is out of date. Inline data keeps WebGL textures untainted and avoids runtime asset requests. Copilot receives design settings, not image pixels or filenames. Wording and colour choices are included in the user-triggered discussion.
 
@@ -29,7 +30,7 @@ open preview/index.html
 
 `ship:mock` validates generated identities and metadata, typechecks the preview/test harness, runs browser tests, captures/verifies gallery screenshots, runs clean production Heft tests and lint, packages the solution, and audits the actual embedded agent ZIP, component schema and JavaScript.
 
-`npm run preview:build` creates a self-contained local HTML preview without starting a server. Its host bridge is simulated; it does not prove tenant behaviour. Add `?scoutTheme=dark`, `?mode=fullscreen`, `view=3d`, `motif=chomper`, `textPlacement=back` or `textWrap=around` to the preview URL to inspect those states. Browser tests and gallery capture run Chromium with SwiftShader (`--use-angle=swiftshader`) so the 3D view renders without a GPU.
+`npm run preview:build` creates a self-contained local HTML preview without starting a server. Its host bridge and saved-design store are simulated; saves stay in memory until reload and never call OneDrive. This does not prove tenant behaviour. Add `?scoutTheme=dark`, `?mode=fullscreen`, `view=3d`, `motif=chomper`, `textPlacement=back` or `textWrap=around` to the preview URL to inspect those states. Browser tests and gallery capture run Chromium with SwiftShader (`--use-angle=swiftshader`) so the 3D view renders without a GPU.
 
 ## Deploy
 
@@ -37,9 +38,21 @@ Upload [`sharepoint/solution/mindweave-festive.sppkg`](sharepoint/solution/mindw
 
 For authenticated developer review, replace `{tenantDomain}` in `config/serve.json` with your tenant domain and run `npm start`. The target page is `/_layouts/CopilotWorkbench.aspx`.
 
+### OneDrive setup and least privilege
+
+The package requests only the delegated Microsoft Graph permission **`Files.ReadWrite.AppFolder`**. After uploading version `1.0.1.0`, approve that request in **SharePoint admin center > Advanced > API access**. The user must have a provisioned OneDrive and be signed in. SPFx supplies the Graph client and token; there are no client secrets, separate sign-in prompts, application-only permissions or fallback requests for `Files.ReadWrite` / `Files.ReadWrite.All`.
+
+The adapter accesses `/me/drive/special/approot` only, creating the app folder on first use. Design files are named `ugly-jumper-{name}--{unique-id}.json`, contain a versioned settings document with embedded PNG artwork, and are limited to 8 MB each. Refresh lists only matching jumper files and follows Graph pagination. Load checks size and validates the format, settings and raster image before replacing the draft. Invalid or deleted files and missing consent leave the current draft unchanged. Reset does not delete saved designs; users can manage files in OneDrive.
+
+**SPFx identity boundary:** Graph's app folder is associated with the calling Entra application, not this solution's GUID or display name. SPFx uses its shared extensibility principal, so the folder is normally `Apps/{SPFx Entra application name}` and may be shared with other SPFx solutions using that identity. The filename prefix separates this sample's files, but is not an authorization boundary. Tenant-wide SPFx API grants are shared, and pre-existing broader grants are not narrowed by this sample. A dedicated Entra application would be needed for per-solution folder isolation.
+
+Saving is the explicit action that uploads wording, settings, the processed image and its filename to the user's OneDrive. Neither saved-file contents nor image pixels/filenames are sent to Copilot; the existing design-summary bridge still includes wording and visual settings. No images are uploaded merely by choosing a local file.
+
+References: [OneDrive app folders and permissions](https://learn.microsoft.com/en-us/graph/onedrive-sharepoint-appfolder), [SPFx Copilot data access and API approval](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/copilot/access-data).
+
 ## Verified evidence
 
-15 unit tests and 11 browser tests passed.
+Run `npm run ship:mock` for the current unit/browser totals and generated evidence.
 
 - **Unit tests** cover the model, the artwork layout and the host adapter.
 - **Browser tests** cover:
@@ -52,16 +65,17 @@ For authenticated developer review, replace `{tenantDomain}` in `config/serve.js
   - the fallback when WebGL is unavailable;
   - image validation and removal;
   - draft continuation and bridge failure handling;
+  - named saves, replacement confirmation, settings/artwork restoration and clearing previous artwork;
   - light and dark layouts at 360, 768 and 1280 px;
   - keyboard access and 200% zoom.
 
-The final Heft build had zero lint warnings or errors. The production component bundle is about 919 KiB (941,118 bytes), under the 1 MiB review threshold; three.js is most of it. The `.sppkg` is about 315 KB.
+The shipping command runs lint, production compilation and a package audit. Current package sizes and hashes are recorded in `evidence/package-audit.json`.
 
 Screenshots: [`assets/designer-fullscreen.png`](assets/designer-fullscreen.png), [`assets/designer-3d.png`](assets/designer-3d.png), [`assets/designer-inline.png`](assets/designer-inline.png), [`assets/designer-dark-mobile.png`](assets/designer-dark-mobile.png). Machine-readable results and the package hash are in `evidence/`; the clean-copy offline dependency-install and shipping rehearsal also passed.
 
 ## Limits
 
-This is a local illustration demo, not an ordering or manufacturing system. Closing the component discards its draft; download a design to keep it. Downloads are PNG illustrations, not production knitting patterns. The 3D view needs WebGL. Without it, the designer says so, keeps editing and Copilot discussion available, and disables download. Text measurement uses a deterministic estimate, so very wide fonts may sit slightly differently from the estimate.
+This is an illustration demo, not an ordering or manufacturing system. Closing the component discards unsaved edits; save to OneDrive to restore the editable design on another device. Downloads are PNG illustrations, not editable designs or production knitting patterns. The 3D view needs WebGL. Without it, the designer says so, keeps editing, save/load and Copilot discussion available, and disables download. Text measurement uses a deterministic estimate, so very wide fonts may sit slightly differently from the estimate.
 
 The Microsoft 365 Copilot logo is the full-colour file supplied in `assets/`, used as is. It is not an outline version. It is a Microsoft trademark and is not covered by the repository licence. The arcade chomper is an original Pac-Man-style homage, not the trademarked character artwork.
 
@@ -69,4 +83,4 @@ The interface uses a Christmas theme rather than the Mindweave brand palette. Th
 
 The reference requires an SPFx release-candidate baseline. Dependency installation reports upstream deprecations/audit findings; this work does not change that preview framework or claim production security certification.
 
-**Tenant validation remains open:** authenticated CSP/image/export permissions, WebGL availability in the Copilot host, real full-screen host transitions, iframe focus, screen-reader and forced/high-contrast checks. Do not treat the local harness as deployment approval.
+**Tenant validation remains open:** approve the app-folder scope, save two named designs (including a custom image), reopen on another signed-in device, refresh and load both, and verify that denied consent or a deleted file leaves the current draft intact. Also check authenticated CSP/image/export permissions, WebGL availability in the Copilot host, real full-screen host transitions, iframe focus, screen-reader and forced/high-contrast behaviour. Mocked Graph and the offline harness are not deployment approval.

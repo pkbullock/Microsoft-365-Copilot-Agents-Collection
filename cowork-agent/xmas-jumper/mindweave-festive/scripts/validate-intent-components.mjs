@@ -38,12 +38,13 @@ for (const entry of catalog.components) {
   const adapter = await readFile(`${base}.tsx`, 'utf8');
   assert.match(adapter, /createRoot\(this.context.domElement\)/);
   assert.match(adapter, /await super.onTeardown\(reason\)/);
-  assert.doesNotMatch(adapter, /BaseClientSideWebPart|postMessage|msGraphClientFactory|spHttpClient/);
+  assert.doesNotMatch(adapter, /BaseClientSideWebPart|postMessage|spHttpClient/);
   const properties = await readFile(`${base}Properties.ts`, 'utf8');
   assert.doesNotMatch(properties, /\.(?:min|max|length)\(/);
   for (const parameter of entry.parameters) assert.match(properties, new RegExp(`\\b${parameter}: z\\.[^\\n]*\\.optional\\(\\)\\s*\\.describe\\(`));
 }
 assert.equal(manifest.developer.name, 'Paul Bullock');
+assert.deepEqual(solution.solution.webApiPermissionRequests, [{ resource: 'Microsoft Graph', scope: 'Files.ReadWrite.AppFolder' }]);
 for (const field of ['websiteUrl', 'privacyUrl', 'termsOfUseUrl']) assert.equal(manifest.developer[field], 'https://pkbullock.com/community-terms');
 await mkdir('evidence', { recursive: true });
 await writeFile('evidence/catalog-audit.json', JSON.stringify({ result: 'passed', components: catalog.components.length, pins, sourceGuid: catalog.components[0].id }, null, 2) + '\n');

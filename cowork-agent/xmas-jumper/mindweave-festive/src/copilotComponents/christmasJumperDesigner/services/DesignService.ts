@@ -91,6 +91,7 @@ export interface IDesignService {
   getSnapshot: () => JumperDesign;
   subscribe: (listener: () => void) => () => void;
   update: (patch: Partial<JumperDesign>) => void;
+  restore: (design: JumperDesign) => void;
   reset: () => void;
 }
 
@@ -193,6 +194,10 @@ export class MockDesignService implements IDesignService {
   public reset = (): void => {
     this._draft = this._initial;
     this._notify();
+  };
+
+  public restore = (design: JumperDesign): void => {
+    this.update({ ...design, image: design.image });
   };
 
   private _notify(): void {

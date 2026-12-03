@@ -9,6 +9,11 @@ const file = 'sharepoint/solution/mindweave-festive.sppkg';
 const bytes = await readFile(file);
 assert.ok(bytes.length > 10000 && bytes.length < 5 * 1024 * 1024, 'Package size budget: 10 KB–5 MB');
 const files = unzipSync(bytes);
+const appManifest = strFromU8(files['AppManifest.xml']);
+const permissionRequests = [...appManifest.matchAll(/<WebApiPermissionRequest\s[^>]*>/g)].map(match => match[0]);
+assert.equal(permissionRequests.length, 1, 'Only the app-folder Graph scope is requested');
+assert.match(permissionRequests[0], /ResourceId="Microsoft Graph"/);
+assert.match(permissionRequests[0], /Scope="Files.ReadWrite.AppFolder"/);
 const bundles = Object.entries(files).filter(([name]) => name.endsWith('.js'));
 assert.ok(bundles.length > 0, 'Package must embed runtime JS');
 const bundleText = bundles.map(([, content]) => strFromU8(content)).join('\n');
@@ -54,6 +59,7 @@ await writeFile('evidence/package-audit.json', JSON.stringify({
   agentArchiveEmbedded: !!embeddedZip,
   teamsArchive: `teams/${teamZips[0]}`,
   pluginName: plugin.name_for_human,
+  graphPermission: 'Files.ReadWrite.AppFolder',
   compiledSchemaValidated: true,
   runtimeTypes: (plugin.runtimes || []).map(runtime => runtime.type)
 }, null, 2) + '\n');
