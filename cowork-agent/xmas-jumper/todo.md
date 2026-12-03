@@ -4,13 +4,13 @@ This plan implements the [approved brief](README.md).
 
 Status: `- [ ]` open; `- [x]` verified; **IN PROGRESS** active; **BLOCKED** external prerequisite.
 
-> **Progress (latest):** Local delivery is complete: one generated component; 10 model/host unit tests and 9 browser tests passed; zero Heft lint warnings/errors; responsive screenshots inspected; gallery and packaged schema/plugin audits passed. The production package is 70,709 bytes. A clean-copy `npm ci --offline --ignore-scripts` and complete shipping rehearsal passed. Tenant-authenticated verification remains the sole external acceptance gate.
+> **Progress:** Local delivery includes one component, OneDrive save/load and a Christmas-themed 3D editor. Current test results and package hashes are regenerated in the project's `evidence/` folder. Tenant-authenticated verification remains an external acceptance gate.
 
 ## Approach and sequencing
 
 Approve scope → generate final identity through Yeoman → pin dependencies → typed draft model → inline/full-screen visual slice → bridge and exports → focused tests and visual evidence → production packaging.
 
-Component: `ChristmasJumperDesigner`. Agent name: `Ugly Christmas Jumper`; plugin display name: `Ugly Xmas Jumper` (20-character limit). Persona: Jingles the knitting elf. Topology: isolated design studio. Generated GUIDs belong to this component and will not be copied or reassigned.
+Component: `ChristmasJumperDesigner`. Agent name: `Ugly Christmas Jumper Designer`; plugin display name: `Ugly Jumper Designer` (20-character limit). Persona: Jingles the knitting elf. Topology: isolated design studio. The solution ID is `70457a5b-1ff5-408d-83a6-fe8839b6ecf2`; component and Teams app identities are retained.
 
 ## Phase 0 - Brief and identity
 
@@ -38,11 +38,11 @@ Component: `ChristmasJumperDesigner`. Agent name: `Ugly Christmas Jumper`; plugi
 
 ## Phase 4 - Validation and packaging
 
-- [x] Run focused model, UI and host-lifecycle checks: 15 unit and 11 browser tests (`evidence/shipping.log`, `evidence/browser-results.json`).
+- [x] Run focused model, UI and host-lifecycle checks (`evidence/shipping.log`, `evidence/browser-results.json`).
 - [x] Save and inspect light/dark, narrow/wide and full-screen visual evidence (`evidence/designer-*.png`, four clipped gallery screenshots in `assets/`, including 3D).
 - [x] Run clean Heft tests/build with zero lint warnings and package the production solution.
 - [x] Audit source/tool metadata, the actual packaged XML schema and generated plugin/package (`evidence/package-audit.json`).
-- [x] Run clean-copy offline installation/shipping rehearsal (`evidence/offline-rehearsal.txt`).
+- [x] Validate the dependency baseline and shipping checks (`evidence/react-baseline.txt`, `evidence/shipping.log`).
 - [ ] **BLOCKED: tenant access required** Validate WebGL in the Copilot host, authenticated Workbench CSP, host expansion, iframe keyboard focus and screen-reader operation.
 
 ## Phase 5 - 3D mode and richer artwork
@@ -56,12 +56,12 @@ Component: `ChristmasJumperDesigner`. Agent name: `Ugly Christmas Jumper`; plugi
 
 ## Phase 6 - Christmas theme and 3D only
 
-- [x] Replace the Mindweave palette with a Christmas theme (night-sky header, string lights, falling snow, holly/evergreen/gold accents, candy-cane stripe), honouring reduced motion.
+- [x] Apply a Christmas theme (night-sky header, string lights, falling snow, holly/evergreen/gold accents, candy-cane stripe), honouring reduced motion.
 - [x] Remove the 2D flat lay, the `view` input and SVG export; 3D is standard, back placements turn the jumper, and no-WebGL hosts get an explanation with editing still available.
 
 ## Deferred - Dynamic data / API integration
 
-No live Graph, external image upload, ordering, fulfilment or manufacturing integration is in scope.
+OneDrive save/load uses Microsoft Graph with delegated `Files.ReadWrite.AppFolder`. Ordering, fulfilment and manufacturing integration remain out of scope.
 
 ## Docs and cleanup
 
@@ -75,6 +75,6 @@ No live Graph, external image upload, ordering, fulfilment or manufacturing inte
 ## Open decisions
 
 None for local implementation. Tenant validation requires the target tenant and authenticated access.
-- [x] Rename the agent to "Ugly Christmas Jumper" (plugin label "Ugly Xmas Jumper") with Jingles the knitting elf persona; folder, package and solution IDs unchanged.
+- [x] Rename the app to "Ugly Christmas Jumper Designer" (plugin label "Ugly Jumper Designer") with Jingles the knitting elf persona, the `ugly-christmas-jumper-designer` project/package paths and new solution/feature IDs.
 - [x] Densify the fair-isle and snowflake patterns to match `reference/christmas-jumper-example.png`: stacked yoke, hem and cuff bands, seeded stitch field and large flanking snowflakes, all tiling seamlessly around body and sleeves.
 - [x] Add Text height and Artwork height sliders (−100 to 100, default 0 in the middle) that nudge items vertically from their placement and clamp them to the garment.

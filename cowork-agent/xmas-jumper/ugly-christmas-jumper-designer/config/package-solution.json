@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "ugly-christmas-jumper-designer-client-side-solution",
+    "id": "70457a5b-1ff5-408d-83a6-fe8839b6ecf2",
+    "version": "1.0.4.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Files.ReadWrite.AppFolder"
+      }
+    ],
+    "developer": {
+      "name": "Paul Bullock",
+      "websiteUrl": "https://pkbullock.com/community-terms",
+      "privacyUrl": "https://pkbullock.com/community-terms",
+      "termsOfUseUrl": "https://pkbullock.com/community-terms",
+      "mpnId": "Undefined-1.24.0-rc.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Ugly Christmas Jumper Designer"
+      },
+      "longDescription": {
+        "default": "A 3D festive jumper studio with custom colours, wording, patterns, artwork and optional OneDrive saves."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Ugly Christmas Jumper Designer",
+        "description": "The feature that activates elements of the ugly-christmas-jumper-designer solution.",
+        "id": "333f5290-630b-46b9-906a-6e392e433b70",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/ugly-christmas-jumper-designer.sppkg"
+  }
+}

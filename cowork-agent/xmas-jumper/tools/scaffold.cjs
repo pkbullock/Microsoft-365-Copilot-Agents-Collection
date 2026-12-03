@@ -1,7 +1,7 @@
 const path = require('node:path');
 const fs = require('node:fs');
 async function scaffold() {
-if (fs.existsSync(path.resolve(__dirname, '../mindweave-festive/.yo-rc.json'))) {
+if (fs.existsSync(path.resolve(__dirname, '../ugly-christmas-jumper-designer/.yo-rc.json'))) {
   throw new Error('The final-named solution already exists. Do not regenerate or transfer its identities.');
 }
 const { createEnv } = await import('yeoman-environment');
@@ -9,7 +9,7 @@ const environment = createEnv({ cwd: path.resolve(__dirname, '..') });
 // Supply approved answers through Yeoman's adapter without requiring an interactive terminal.
 environment.adapter.prompt = async questions => {
   const approved = {
-    solutionName: 'mindweave-festive',
+    solutionName: 'ugly-christmas-jumper-designer',
     componentType: 'copilotComponent',
     componentName: 'ChristmasJumperDesigner',
     componentDescription: 'Design a Christmas jumper with colours, text, baubles, reindeer and local front artwork.',
@@ -28,7 +28,7 @@ environment.adapter.prompt = async questions => {
 };
 environment.register(path.join(__dirname, 'node_modules/@microsoft/generator-sharepoint/lib/generators/app/index.js'), '@microsoft/sharepoint');
 await environment.run('@microsoft/sharepoint', {
-  solutionName: 'mindweave-festive',
+  solutionName: 'ugly-christmas-jumper-designer',
   componentType: 'copilotComponent',
   componentName: 'ChristmasJumperDesigner',
   componentDescription: 'Design a Christmas jumper with colours, text, baubles, reindeer and local front artwork.',

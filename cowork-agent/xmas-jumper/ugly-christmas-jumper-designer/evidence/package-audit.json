@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "package": "sharepoint/solution/ugly-christmas-jumper-designer.sppkg",
+  "bytes": 469713,
+  "sha256": "961f391feb87ba95fac3d95babf4e0fc9bc88a988cb11e92837ca37c63decfee",
+  "javascriptFiles": [
+    "ClientSideAssets/christmas-jumper-designer-copilot-component_71dec3deb86c8a73153a.js"
+  ],
+  "agentArchiveEmbedded": true,
+  "teamsArchive": "teams/ugly-jumper-designer.zip",
+  "pluginName": "Ugly Jumper Designer",
+  "graphPermission": "Files.ReadWrite.AppFolder",
+  "compiledSchemaValidated": true,
+  "runtimeTypes": [
+    "RemoteMCPServer"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "ugly-christmas-jumper-designer",
+    "environment": "spo",
+    "packageManager": "npm",
+    "skipFeatureDeployment": true,
+    "useGulp": false,
+    "componentType": "copilotComponent",
+    "template": "react",
+    "componentName": "ChristmasJumperDesigner",
+    "componentDescription": "Design a Christmas jumper in 3D with colours, wording, patterns and artwork.",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "24.19.0",
+    "sdksVersions": {},
+    "version": "1.24.0-rc.0",
+    "libraryName": "ugly-christmas-jumper-designer",
+    "libraryId": "70457a5b-1ff5-408d-83a6-fe8839b6ecf2",
+    "solutionShortDescription": "Ugly Christmas Jumper Designer"
+  }
+}

@@ -1,4 +1,4 @@
-# Ugly Christmas Jumper designer
+# Ugly Christmas Jumper Designer
 
 A SPFx Copilot UX Component for creating a festive jumper, with optional OneDrive save/load. Jingles the knitting elf suggests; you decide.
 
@@ -16,7 +16,7 @@ The knitted jumper is the signature visual, shown as a rotatable three.js 3D mod
 
 Reset the draft, download the design, or save named designs to your OneDrive. Saving explicitly uploads the settings and any uploaded artwork; nothing is ordered or saved automatically.
 
-The frame uses a Christmas theme: a night-sky header with twinkling string lights, falling snow and snowy hills, holly-red controls with evergreen and gold accents, a candy-cane stripe, frosty light mode and midnight dark mode, with Aptos/Segoe typography. It replaces the earlier Mindweave brand palette.
+The frame uses a Christmas theme: a night-sky header with twinkling string lights, falling snow and snowy hills, holly-red controls with evergreen and gold accents, a candy-cane stripe, frosty light mode and midnight dark mode, with Aptos/Segoe typography.
 
 ## Design contract
 
@@ -43,16 +43,16 @@ Example prompts:
 
 Follow [the approved plan](todo.md) and [the golden creation rules](agentic-creation-rules-golden.md). Supported Yeoman scaffolding, React 18, Fluent UI v9, Griffel, Heft, focused tests, visual evidence and a production `.sppkg` are required. Tenant-authenticated Workbench validation is a separate external prerequisite.
 
-The complete project is in [`mindweave-festive/`](mindweave-festive/README.md). The production package is [`mindweave-festive/sharepoint/solution/mindweave-festive.sppkg`](mindweave-festive/sharepoint/solution/mindweave-festive.sppkg).
+The complete project is in [`ugly-christmas-jumper-designer/`](ugly-christmas-jumper-designer/README.md). The production package is [`ugly-christmas-jumper-designer/sharepoint/solution/ugly-christmas-jumper-designer.sppkg`](ugly-christmas-jumper-designer/sharepoint/solution/ugly-christmas-jumper-designer.sppkg).
 
-![Christmas jumper workshop](mindweave-festive/assets/designer-fullscreen.png)
+![Christmas jumper workshop](ugly-christmas-jumper-designer/assets/designer-fullscreen.png)
 
-![Christmas jumper in 3D](mindweave-festive/assets/designer-3d.png)
+![Christmas jumper in 3D](ugly-christmas-jumper-designer/assets/designer-3d.png)
 
 ## Run locally
 
 ```bash
-cd mindweave-festive
+cd ugly-christmas-jumper-designer
 npm ci
 npx playwright install chromium
 npm run ship:mock

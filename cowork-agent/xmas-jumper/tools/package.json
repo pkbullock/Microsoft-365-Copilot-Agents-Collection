@@ -1,5 +1,5 @@
 {
-  "name": "mindweave-festive-scaffolding",
+  "name": "ugly-christmas-jumper-designer-scaffolding",
   "private": true,
   "scripts": {
     "scaffold": "node scaffold.cjs"

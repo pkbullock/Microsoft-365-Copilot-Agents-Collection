@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/@microsoft/spfx-heft-plugins/lib-commonjs/plugins/copilotAgentPlugin/copilot-agent.schema.json",
+  "agents": [
+    {
+      "name": {
+        "default": "Ugly Jumper Designer"
+      },
+      "description": {
+        "default": "Design a Christmas jumper in 3D with colours, wording, patterns and artwork."
+      },
+      "components": [
+        "00768acb-1178-414d-b716-72feab48c24f"
+      ]
+    }
+  ]
+}

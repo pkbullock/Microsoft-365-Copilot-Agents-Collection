@@ -1,0 +1,280 @@
+ugly-christmas-jumper-designer@0.0.1 /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer
+├─┬ @fluentui/react-components@9.74.6
+│ ├─┬ @fluentui/react-accordion@9.12.6
+│ │ ├─┬ @fluentui/react-context-selector@9.2.22
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├─┬ @fluentui/react-jsx-runtime@9.4.8
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├─┬ @fluentui/react-motion-components-preview@0.15.11
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-alert@9.0.1-0
+│ │ ├── @types/react-dom@18.3.7 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react-dom@18.3.1 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-aria@9.17.17
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-avatar@9.11.11
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-badge@9.5.9
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-breadcrumb@9.4.9
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-button@9.11.4
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-card@9.7.5
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-carousel@9.9.17
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-checkbox@9.6.7
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-color-picker@9.3.4
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-combobox@9.17.10
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react-dom@18.3.1 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-dialog@9.18.7
+│ │ ├─┬ @fluentui/react-portal@9.8.18
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ ├── react-dom@18.3.1 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-divider@9.7.7
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-drawer@9.13.6
+│ │ ├─┬ @fluentui/react-portal@9.8.18
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ ├── react-dom@18.3.1 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-field@9.5.7
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-image@9.4.7
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-infobutton@9.0.0-beta.119
+│ │ ├── @types/react-dom@18.3.7 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react-dom@18.3.1 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-infolabel@9.4.29
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-input@9.8.10
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-label@9.4.7
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-link@9.8.7
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-list@9.7.1
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-menu@9.25.10
+│ │ ├─┬ @fluentui/react-portal@9.8.18
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ ├── react-dom@18.3.1 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-message-bar@9.7.10
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-motion@9.16.6
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-nav@9.4.11
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-overflow@9.9.6
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-persona@9.7.13
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-popover@9.14.11
+│ │ ├─┬ @fluentui/react-portal@9.8.18
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ ├── react-dom@18.3.1 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-portal@9.8.18
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react-dom@18.3.1 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-positioning@9.23.5
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react@18.3.1 deduped
+│ │ └─┬ use-sync-external-store@1.7.0
+│ │   └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-progress@9.5.8
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-provider@9.22.24
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-radio@9.6.8
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-rating@9.4.9
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-search@9.4.10
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-select@9.5.9
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-shared-contexts@9.26.5
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-skeleton@9.7.8
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-slider@9.6.9
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-spinbutton@9.6.9
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-spinner@9.8.8
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-swatch-picker@9.6.4
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-switch@9.7.8
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-table@9.20.0
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-tabs@9.12.7
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-tabster@9.26.20
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-tag-picker@9.11.0
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react-dom@18.3.1 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-tags@9.9.10
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-teaching-popover@9.7.10
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-text@9.6.22
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-textarea@9.7.9
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-toast@9.8.6
+│ │ ├─┬ @fluentui/react-portal@9.8.18
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ ├── react-dom@18.3.1 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-toolbar@9.8.8
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-tooltip@9.10.9
+│ │ ├─┬ @fluentui/react-portal@9.8.18
+│ │ │ ├── @types/react@18.3.31 deduped
+│ │ │ ├── react-dom@18.3.1 deduped
+│ │ │ └── react@18.3.1 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-tree@9.17.2
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react-dom@18.3.1 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-utilities@9.27.1
+│ │ ├── @types/react@18.3.31 deduped
+│ │ └── react@18.3.1 deduped
+│ ├─┬ @fluentui/react-virtualizer@9.0.0-alpha.115
+│ │ ├── @types/react-dom@18.3.7 deduped
+│ │ ├── @types/react@18.3.31 deduped
+│ │ ├── react-dom@18.3.1 deduped
+│ │ └── react@18.3.1 deduped
+│ ├── @types/react-dom@18.3.7 deduped
+│ ├── @types/react@18.3.31 deduped
+│ ├── react-dom@18.3.1 deduped
+│ └── react@18.3.1 deduped
+├─┬ @fluentui/react-icons@2.0.314
+│ └── react@18.3.1 deduped
+├─┬ @griffel/react@1.7.7
+│ └── react@18.3.1 deduped
+├─┬ @microsoft/sp-copilot-component@1.24.0-rc.0
+│ ├─┬ @microsoft/sp-component-base@1.24.0-rc.0
+│ │ └─┬ @fluentui/react@8.125.11
+│ │   ├─┬ @fluentui/foundation-legacy@8.6.10
+│ │   │ ├── @types/react@18.3.31 deduped
+│ │   │ └── react@18.3.1 deduped
+│ │   ├─┬ @fluentui/react-focus@8.10.10
+│ │   │ ├── @types/react@18.3.31 deduped
+│ │   │ └── react@18.3.1 deduped
+│ │   ├─┬ @fluentui/react-hooks@8.10.4
+│ │   │ ├── @types/react@18.3.31 deduped
+│ │   │ └── react@18.3.1 deduped
+│ │   ├─┬ @fluentui/react-portal-compat-context@9.0.17
+│ │   │ ├── @types/react@18.3.31 deduped
+│ │   │ └── react@18.3.1 deduped
+│ │   ├─┬ @fluentui/react-window-provider@2.3.2
+│ │   │ ├── @types/react@18.3.31 deduped
+│ │   │ └── react@18.3.1 deduped
+│ │   ├─┬ @fluentui/theme@2.7.4
+│ │   │ ├── @types/react@18.3.31 deduped
+│ │   │ └── react@18.3.1 deduped
+│ │   ├─┬ @fluentui/utilities@8.17.4
+│ │   │ ├── @types/react@18.3.31 deduped
+│ │   │ └── react@18.3.1 deduped
+│ │   ├── @types/react-dom@18.3.7 deduped
+│ │   ├── @types/react@18.3.31 deduped
+│ │   ├── react-dom@18.3.1 deduped
+│ │   └── react@18.3.1 deduped
+│ └─┬ @microsoft/sp-core-library@1.24.0-rc.0
+│   ├── @types/react-dom@18.3.7 deduped
+│   ├── @types/react@18.3.31 deduped
+│   ├── react-dom@18.3.1 deduped
+│   └── react@18.3.1 deduped
+├─┬ @microsoft/sp-http@1.24.0-rc.0
+│ └─┬ @microsoft/sp-http-msgraph@1.24.0-rc.0
+│   └─┬ @microsoft/sp-loader@1.24.0-rc.0
+│     ├── @types/react-dom@18.3.7 deduped
+│     ├── @types/react@18.3.31 deduped
+│     ├─┬ react-dom@17.0.1
+│     │ └── react@17.0.1 deduped
+│     └── react@17.0.1
+├─┬ @types/react-dom@18.3.7
+│ └── @types/react@18.3.31 deduped
+├── @types/react@18.3.31
+├─┬ react-dom@18.3.1
+│ └── react@18.3.1 deduped
+└── react@18.3.1
+
