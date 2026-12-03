@@ -3,7 +3,7 @@
   "solution": {
     "name": "mindweave-festive-client-side-solution",
     "id": "55466ca2-df2b-4cad-a6e9-b6ba8b41bedc",
-    "version": "1.0.1.0",
+    "version": "1.0.3.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "webApiPermissionRequests": [

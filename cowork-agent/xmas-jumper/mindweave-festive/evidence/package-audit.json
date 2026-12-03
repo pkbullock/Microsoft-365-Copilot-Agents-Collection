@@ -1,10 +1,10 @@
 {
   "result": "passed",
   "package": "sharepoint/solution/mindweave-festive.sppkg",
-  "bytes": 357219,
-  "sha256": "f5e7caf04e94d08b37cbf41e8850e1386d1c25bf0908cf4bc4bbbef89e1cb821",
+  "bytes": 469657,
+  "sha256": "56f554903bec7dc32636d1ce865df27d25eda9a913a4e0f58d5266cdce5cbda4",
   "javascriptFiles": [
-    "ClientSideAssets/christmas-jumper-designer-copilot-component_b6508f4ec7c0268a9821.js"
+    "ClientSideAssets/christmas-jumper-designer-copilot-component_80831792a9037057e9e2.js"
   ],
   "agentArchiveEmbedded": true,
   "teamsArchive": "teams/ugly-xmas-jumper.zip",
