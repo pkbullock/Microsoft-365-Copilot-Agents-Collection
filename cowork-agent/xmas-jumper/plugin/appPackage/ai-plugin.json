@@ -1,0 +1,23 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "schema_version": "v2.4",
+    "name_for_human": "Ugly Jumper Plugin",
+    "description_for_human": "Design a Christmas jumper in 3D with colours, wording, patterns and artwork.",
+    "description_for_model": "Use ChristmasJumperDesignerTool to open the interactive Christmas jumper designer. Apply requested fabric colour, trim, wording, text colour, text placement (chest, centre, hem, back or a sleeve), text wrapping (single, wrap, arch, around), built-in artwork (reindeer, chomper, snowflake, copilot or none), baubles and knitted pattern. The jumper is shown as a rotatable 3D model. Personal images are selected locally by the user. For saving or loading, direct the user to Save & load designs: explicit named saves include uploaded artwork in their OneDrive app folder. Do not claim you performed save/load actions yourself, order garments or quote prices.",
+    "namespace": "uglyChristmasJumperPlugin",
+    "functions": [],
+    "runtimes": [
+        {
+            "type": "RemoteMCPServer",
+            "spec": {
+                "url": "https://pkbmvp.sharepoint.com/_api/mcp/beta/spfx?solutionId=70457a5b-1ff5-408d-83a6-fe8839b6ecf2"
+            },
+            "run_for_functions": [
+                "*"
+            ],
+            "auth": {
+                "type": "None"
+            }
+        }
+    ]
+}

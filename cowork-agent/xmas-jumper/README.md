@@ -49,6 +49,12 @@ The complete project is in [`ugly-christmas-jumper-designer/`](ugly-christmas-ju
 
 ![Christmas jumper in 3D](ugly-christmas-jumper-designer/assets/designer-3d.png)
 
+## Cowork plugin
+
+The separate [Ugly Christmas Jumper Plugin](plugin/README.md) was created with WIQD and connects to the deployed solution's SPFx MCP endpoint. It includes Jingles and the existing designer guidance, with a green-jumper colour icon to distinguish it from the original agent.
+
+The [plugin ZIP](plugin/ugly-christmas-jumper-plugin.zip) has passed WIQD source and package validation. It has not been provisioned, published or tenant-tested; see the plugin README for deployment prerequisites and the preview dynamic-discovery configuration.
+
 ## Run locally
 
 ```bash

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "version": "1.0.0",
+  "id": "a705cc97-9713-47ea-b358-c09c9a128e57",
+  "developer": {
+    "name": "Paul Bullock",
+    "websiteUrl": "https://pkbullock.com/community-terms",
+    "privacyUrl": "https://pkbullock.com/community-terms",
+    "termsOfUseUrl": "https://pkbullock.com/community-terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Ugly Christmas Jumper Plugin",
+    "full": "Ugly Christmas Jumper Plugin"
+  },
+  "description": {
+    "short": "Design a festive 3D jumper with colours, wording, patterns and artwork.",
+    "full": "Jingles the knitting elf opens Ugly Christmas Jumper Designer in Copilot. Customise a rotatable 3D jumper with festive colours, text placement and wrapping, knitted patterns, baubles and artwork. Save or load named designs using the designer's OneDrive controls."
+  },
+  "accentColor": "#15803D",
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [],
+  "agentConnectors": [
+    {
+      "id": "ugly-christmas-jumper-tools",
+      "displayName": "Ugly Christmas Jumper Tools",
+      "description": "Open the interactive 3D Christmas jumper designer, with colours, wording, knitted patterns and artwork.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://pkbmvp.sharepoint.com/_api/mcp/beta/spfx?solutionId=70457a5b-1ff5-408d-83a6-fe8839b6ecf2",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    }
+  ],
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "uglyChristmasJumperPluginAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}
