@@ -1,10 +1,10 @@
 {
   "result": "passed",
   "package": "sharepoint/solution/ugly-christmas-jumper-designer.sppkg",
-  "bytes": 469713,
-  "sha256": "961f391feb87ba95fac3d95babf4e0fc9bc88a988cb11e92837ca37c63decfee",
+  "bytes": 416216,
+  "sha256": "cee24b0daa9bfec205135883598d53a40be384a0d3348352e5c5d889f6918b1e",
   "javascriptFiles": [
-    "ClientSideAssets/christmas-jumper-designer-copilot-component_71dec3deb86c8a73153a.js"
+    "ClientSideAssets/christmas-jumper-designer-copilot-component_76cd6ec337ffa2ee75b8.js"
   ],
   "agentArchiveEmbedded": true,
   "teamsArchive": "teams/ugly-jumper-designer.zip",

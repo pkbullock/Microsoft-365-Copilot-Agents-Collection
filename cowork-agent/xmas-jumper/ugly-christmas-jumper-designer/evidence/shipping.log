@@ -2,7 +2,7 @@ npm notice run ugly-christmas-jumper-designer@0.0.1 ship:mock
 npm notice run npm run check && npm run test:visual && node scripts/capture-gallery-assets.mjs && node scripts/validate-gallery-assets.mjs && npm run build && node scripts/audit-package.mjs
 npm notice run ugly-christmas-jumper-designer@0.0.1 check
 npm notice run node scripts/generate-media-catalog.mjs --check && node scripts/validate-intent-components.mjs
-Media catalog matches assets/m365-copilot---600.png (94057 bytes, sha256 7799f8463ea780d6500643808558118f322bac51b83478107b401d135f24fd0c).
+Media catalog matches assets/microsoft-copilot-510x510.png (40957 bytes, sha256 e3579dd0af9b6b32e90d07ddc3c1fdd9380647e4548fc3a19984eadc7b36b5b3).
 Catalog, generated identities, metadata, portable source schemas and baseline pins passed.
 npm notice run ugly-christmas-jumper-designer@0.0.1 test:visual
 npm notice run tsc -p tsconfig.validation.json --noEmit && npm run preview:build && playwright test
@@ -12,21 +12,21 @@ Self-contained offline preview: preview/index.html
 
 Running 13 tests using 1 worker
 
-  ✓   1 tests/designer.spec.ts:26:5 › the designer opens in 3D and colours, wording, placement, patterns, artwork, context and export follow the live draft (12.6s)
+  ✓   1 tests/designer.spec.ts:26:5 › the designer opens in 3D and colours, wording, placement, patterns, artwork, context and export follow the live draft (12.1s)
   ✓   2 tests/designer.spec.ts:131:5 › 3D grab handles turn and tilt the jumper by mouse and keyboard (1.9s)
-  ✓   3 tests/designer.spec.ts:177:5 › without WebGL the designer explains and keeps editing available (564ms)
-  ✓   4 tests/designer.spec.ts:194:5 › local image appears, exports, removes cleanly and rejects invalid files (1.9s)
-  ✓   5 tests/designer.spec.ts:218:9 › visual evidence light at 360px (914ms)
-  ✓   6 tests/designer.spec.ts:218:9 › visual evidence light at 768px (950ms)
-  ✓   7 tests/designer.spec.ts:218:9 › visual evidence light at 1280px (1.1s)
-  ✓   8 tests/designer.spec.ts:218:9 › visual evidence dark at 360px (927ms)
-  ✓   9 tests/designer.spec.ts:218:9 › visual evidence dark at 768px (957ms)
+  ✓   3 tests/designer.spec.ts:177:5 › without WebGL the designer explains and keeps editing available (593ms)
+  ✓   4 tests/designer.spec.ts:194:5 › local image appears, exports, removes cleanly and rejects invalid files (1.8s)
+  ✓   5 tests/designer.spec.ts:218:9 › visual evidence light at 360px (911ms)
+  ✓   6 tests/designer.spec.ts:218:9 › visual evidence light at 768px (952ms)
+  ✓   7 tests/designer.spec.ts:218:9 › visual evidence light at 1280px (1.0s)
+  ✓   8 tests/designer.spec.ts:218:9 › visual evidence dark at 360px (912ms)
+  ✓   9 tests/designer.spec.ts:218:9 › visual evidence dark at 768px (950ms)
   ✓  10 tests/designer.spec.ts:218:9 › visual evidence dark at 1280px (1.0s)
-  ✓  11 tests/designer.spec.ts:233:5 › keyboard access and enlarged text keep controls usable (2.3s)
-  ✓  12 tests/designer.spec.ts:247:5 › design sections expand independently and retain edits when collapsed (1.3s)
+  ✓  11 tests/designer.spec.ts:233:5 › keyboard access and enlarged text keep controls usable (2.4s)
+  ✓  12 tests/designer.spec.ts:247:5 › design sections expand independently and retain edits when collapsed (1.4s)
   ✓  13 tests/designer.spec.ts:276:5 › named saves restore settings and uploaded artwork only after explicit confirmation (5.3s)
 
-  13 passed (32.8s)
+  13 passed (32.4s)
 Captured four current, clipped component gallery screenshots.
 Gallery metadata, PNG dimensions, alt text and asset references passed.
 npm notice run ugly-christmas-jumper-designer@0.0.1 build
@@ -45,9 +45,9 @@ npm notice run heft test --clean --production && heft package-solution --product
 [build:webpack] Using Webpack version 5.105.4
 [build:webpack] Running Webpack compilation
 [build:copilot-agent] Expanding ai-plugin.json for agent 'Ugly Jumper Designer' with 1 component(s) (tool discovery: dynamic)
-[build:copilot-agent] Teams manifest.json version: 1.0.4 (authored version changed from '1.0.3' to '1.0.4' — respecting explicit intent)
+[build:copilot-agent] Teams manifest.json version: 1.0.5 (authored version changed from '1.0.4' to '1.0.5' — respecting explicit intent)
 [build:copilot-agent] Wrote Teams/Copilot app package to /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/teams/ugly-jumper-designer.zip (122535 bytes)
- ---- build finished (7.698s) ---- 
+ ---- build finished (8.002s) ----
  ---- test started ---- 
 [test:clean] Deleted 32 files and 12 folders
 [test:jest] Using Jest version 30.2.0
@@ -57,21 +57,21 @@ npm notice run heft test --clean --production && heft package-solution --product
 [test:jest] START lib-commonjs/copilotComponents/christmasJumperDesigner/ChristmasJumperDesignerCopilotComponent.test.js
 [test:jest] START lib-commonjs/copilotComponents/christmasJumperDesigner/services/DesignService.test.js
 [test:jest] START lib-commonjs/copilotComponents/christmasJumperDesigner/services/JumperArtwork.test.js
-[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/ChristmasJumperDesignerCopilotComponent.test.js (duration: 0.331s, 4 passed, 0 failed)
-[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/services/JumperArtwork.test.js (duration: 0.339s, 5 passed, 0 failed)
-[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/services/DesignService.test.js (duration: 0.367s, 7 passed, 0 failed)
-[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/services/OneDriveSavedDesigns.test.js (duration: 0.615s, 7 passed, 0 failed)
+[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/ChristmasJumperDesignerCopilotComponent.test.js (duration: 0.363s, 4 passed, 0 failed)
+[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/services/JumperArtwork.test.js (duration: 0.368s, 5 passed, 0 failed)
+[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/services/DesignService.test.js (duration: 0.397s, 7 passed, 0 failed)
+[test:jest] PASS lib-commonjs/copilotComponents/christmasJumperDesigner/services/OneDriveSavedDesigns.test.js (duration: 0.635s, 7 passed, 0 failed)
 [test:jest] 
 [test:jest] Tests finished:
 [test:jest]   Successes: 23
 [test:jest]   Failures: 0
 [test:jest]   Total: 23
- ---- test finished (1.492s) ---- 
--------------------- Finished (9.194s) --------------------
+ ---- test finished (1.578s) ----
+-------------------- Finished (9.583s) --------------------
  ---- package-solution started ---- 
 Found manifest: 00768acb-1178-414d-b716-72feab48c24f.manifest.json
-Found client-side build resource: christmas-jumper-designer-copilot-component_71dec3deb86c8a73153a.js
-Found client-side build resource: christmas-jumper-designer-copilot-component_71dec3deb86c8a73153a.js.LICENSE.txt
+Found client-side build resource: christmas-jumper-designer-copilot-component_76cd6ec337ffa2ee75b8.js
+Found client-side build resource: christmas-jumper-designer-copilot-component_76cd6ec337ffa2ee75b8.js.LICENSE.txt
 Found teams icons: ugly-jumper-designer.zip
 Verifying configuration...
 Done!
@@ -107,13 +107,13 @@ Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-age
 Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/ClientSideAssets.xml
 Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/_rels/ClientSideAssets.xml.rels
 Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/ClientSideAssets.xml.config.xml
-Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/ClientSideAssets/christmas-jumper-designer-copilot-component_71dec3deb86c8a73153a.js
-Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/ClientSideAssets/christmas-jumper-designer-copilot-component_71dec3deb86c8a73153a.js.LICENSE.txt
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/ClientSideAssets/christmas-jumper-designer-copilot-component_76cd6ec337ffa2ee75b8.js
+Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/ClientSideAssets/christmas-jumper-designer-copilot-component_76cd6ec337ffa2ee75b8.js.LICENSE.txt
 Created file: /Users/pkbullock/Git/Contrib/pkb-m365-agents-collection/cowork-agent/xmas-jumper/ugly-christmas-jumper-designer/sharepoint/solution/debug/ClientSideAssets/ugly-jumper-designer.zip
 Done!
 
 ALL DONE!
 
- ---- package-solution finished (0.181s) ---- 
--------------------- Finished (0.182s) --------------------
-Production package audited: 469713 bytes; 1 embedded JS files; generated plugin and icons verified.
+ ---- package-solution finished (0.177s) ----
+-------------------- Finished (0.178s) --------------------
+Production package audited: 416216 bytes; 1 embedded JS files; generated plugin and icons verified.

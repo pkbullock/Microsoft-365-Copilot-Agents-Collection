@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
-const source = 'assets/m365-copilot---600.png';
+const source = 'assets/microsoft-copilot-510x510.png';
 const target = 'src/copilotComponents/christmasJumperDesigner/services/mediaCatalog.ts';
 const bytes = await readFile(source);
 if (bytes.subarray(1, 4).toString('ascii') !== 'PNG') throw new Error(`${source} is not a PNG`);

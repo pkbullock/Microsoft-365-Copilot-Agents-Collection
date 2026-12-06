@@ -32,7 +32,7 @@
     },
     {
       "name": "Microsoft 365 Copilot logo",
-      "file": "assets/m365-copilot---600.png",
+      "file": "assets/microsoft-copilot-510x510.png",
       "source": "Supplied by the sample author; inlined once as base64 by scripts/generate-media-catalog.mjs into services/mediaCatalog.ts (sha256 recorded, --check enforced)",
       "license": "Microsoft trademark; use under Microsoft brand guidelines. Not covered by the repository license.",
       "externalRequests": false

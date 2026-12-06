@@ -3,7 +3,7 @@
   "solution": {
     "name": "ugly-christmas-jumper-designer-client-side-solution",
     "id": "70457a5b-1ff5-408d-83a6-fe8839b6ecf2",
-    "version": "1.0.4.0",
+    "version": "1.0.5.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "webApiPermissionRequests": [
